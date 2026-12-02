@@ -1,875 +1,143 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <!-- Metadata viewport agar tata letak responsif di ponsel, tablet, dan desktop -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rumah Tahfizh Cahaya Quran — Profil, Kegiatan & PPDB</title>
-
-  <!-- Memuat Tailwind CSS via CDN untuk styling utilitas responsif -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Memuat tipografi Inter dari Google Fonts agar mudah dibaca -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    // Konfigurasi palet warna islami modern (hijau zamrud, sage lembut, putih bersih, emas hangat)
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            zamrud: {
-              50: '#f3faf7',
-              100: '#dcf3e8',
-              600: '#0f6b52',
-              700: '#0b5440',
-              800: '#084233',
-              900: '#063529',
-            },
-            sage: {
-              50: '#f7faf8',
-              100: '#ebf3ee',
-              200: '#d4e5da',
-            },
-            emas: {
-              100: '#fdf6e7',
-              400: '#d4a338',
-              500: '#b8861e',
-              600: '#966b12',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <title>Rumah Tahfizh Cahaya Quran</title>
   <style>
-    /* Pola geometris lembut bernuansa islami untuk aksen latar */
-    .islamic-pattern {
-      background-color: #f7faf8;
-      background-image: radial-gradient(#d4e5da 0.85px, transparent 0.85px), radial-gradient(#d4e5da 0.85px, #f7faf8 0.85px);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    /* Gaya cetak bersih: menyembunyikan elemen navigasi/tombol non-cetak dan menjaga kapitalisasi nama asli */
-    @media print {
-      @page {
-        margin: 1.2cm;
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1f2937;
+      background-color: #ffffff;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #111827;
+    }
+
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    .brand-tagline {
+      font-size: 0.78rem;
+      color: #4b5563;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #374151;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-menu a:hover {
+      color: #059669;
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        padding: 10px 16px;
+        gap: 10px;
       }
-      body {
-        background: #ffffff !important;
-        color: #111827 !important;
-        font-size: 11pt;
+
+      .brand-logo {
+        height: 38px;
+        max-width: 110px;
       }
-      .no-print {
-        display: none !important;
+
+      .brand-name {
+        font-size: 0.92rem;
       }
-      .print-only-header {
-        display: block !important;
+
+      .brand-tagline {
+        display: none;
       }
-      .preserve-case {
-        text-transform: none !important;
-        font-variant: normal !important;
+
+      .nav-menu {
+        gap: 12px;
       }
-      #ppdb-summary-card {
-        box-shadow: none !important;
-        border: 1px solid #cbd5e1 !important;
-        break-inside: avoid;
+
+      .nav-menu a {
+        font-size: 0.85rem;
       }
     }
   </style>
 </head>
-<body class="bg-sage-50 text-slate-800 antialiased selection:bg-zamrud-100 selection:text-zamrud-800">
+<body>
 
-  <!-- Header khusus saat halaman dicetak -->
-  <div class="print-only-header hidden border-b border-slate-300 pb-3 mb-6">
-    <p class="text-xs uppercase tracking-wider text-zamrud-700 font-semibold">Bukti Pendaftaran Calon Santri</p>
-    <h1 class="text-xl font-bold text-slate-900">Rumah Tahfizh Cahaya Quran</h1>
-    <p class="text-xs text-slate-600">Alamat Situs: cahayalquran.web.app / cahayalquran.my.id</p>
-  </div>
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Navigasi Utama">
+      <a href="#beranda" class="brand-link">
+        <img
+          src="logo.png"
+          alt="Logo Rumah Tahfizh Cahaya Quran"
+          class="brand-logo"
+        />
+        <span class="brand-text">
+          <span class="brand-name">Rumah Tahfizh Cahaya Quran</span>
+          <span class="brand-tagline">Hafal, Faham, Amalkan</span>
+        </span>
+      </a>
 
-  <!-- 1. HEADER & NAVIGASI -->
-  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sage-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
-        <!-- Identitas Lembaga & Label Domain Gratis -->
-        <div class="flex flex-wrap items-center gap-2.5 min-w-0">
-          <a href="#" class="flex items-center gap-2.5 group">
-            <span class="w-9 h-9 rounded-xl bg-zamrud-700 text-white flex items-center justify-center shadow-sm group-hover:bg-zamrud-800 transition-colors">
-              <!-- Ikon kitab/bintang sederhana SVG -->
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-              </svg>
-            </span>
-            <div>
-              <span class="block font-bold text-base sm:text-lg text-zamrud-900 leading-tight">
-                Rumah Tahfizh Cahaya Quran
-              </span>
-            </div>
-          </a>
-          <span class="inline-flex items-center gap-1.5 text-xs font-medium bg-emas-100 text-emas-600 border border-emas-400/40 px-2.5 py-1 rounded-full">
-            <span class="w-1.5 h-1.5 rounded-full bg-emas-500"></span>
-            cahayalquran.web.app · cahayalquran.my.id
-          </span>
-        </div>
-
-        <!-- Navigasi Utama -->
-        <nav aria-label="Navigasi Utama" class="flex items-center gap-1 sm:gap-2">
-          <a href="#profil" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-zamrud-700 hover:bg-sage-100 transition-colors">
-            Profil
-          </a>
-          <a href="#kegiatan" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-zamrud-700 hover:bg-sage-100 transition-colors">
-            Kegiatan
-          </a>
-          <a href="#ppdb" class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-zamrud-700 text-white hover:bg-zamrud-800 transition-colors shadow-sm">
-            PPDB
-          </a>
-        </nav>
-      </div>
-    </div>
+      <ul class="nav-menu">
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#kegiatan">Kegiatan</a></li>
+        <li><a href="#ppdb">PPDB</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main>
-    <!-- 2. BAGIAN HERO -->
-    <section class="no-print islamic-pattern border-b border-sage-200 py-14 sm:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-sage-200 text-xs sm:text-sm font-medium text-zamrud-700 mb-5 shadow-2xs">
-            <span class="text-emas-500 font-semibold">✦</span>
-            Pembinaan Tahfizh, Tahsin &amp; Adab Qurani
-          </div>
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-zamrud-900 tracking-tight leading-tight">
-            Menumbuhkan Hafalan yang Kokoh dan Akhlak yang Menyejukkan
-          </h1>
-          <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-            Rumah Tahfizh Cahaya Quran mendampingi anak, remaja, ikhwan, akhwat, hingga pekerja/karyawan dalam menghafal, memperbaiki bacaan, dan memurojaah Al-Quran dengan bimbingan terstruktur serta suasana kekeluargaan.
-          </p>
-          <div class="mt-7 flex flex-wrap items-center gap-3.5">
-            <a href="#ppdb" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-zamrud-700 hover:bg-zamrud-800 text-white font-semibold text-sm sm:text-base shadow-sm transition-colors">
-              Daftar PPDB Sekarang
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-            <a href="#profil" class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-white hover:bg-sage-100 text-zamrud-800 border border-sage-200 font-medium text-sm sm:text-base transition-colors">
-              Pelajari Profil Lembaga
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. BAGIAN PROFIL -->
-    <section id="profil" class="no-print py-14 sm:py-20 bg-white border-b border-sage-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-10">
-          <span class="text-xs font-semibold uppercase tracking-wider text-emas-600">Profil Lembaga</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-zamrud-900">
-            Komitmen Pembinaan Al-Quran yang Terarah
-          </h2>
-          <p class="mt-2.5 text-slate-600 leading-relaxed">
-            Kami menghadirkan lingkungan belajar yang tenang, bertahap, dan terukur agar setiap santri mampu menjaga hafalan sekaligus mengamalkan adab sehari-hari.
-          </p>
-        </div>
-
-        <!-- Visi & Misi -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-          <div class="p-6 rounded-2xl bg-sage-50 border border-sage-200">
-            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zamrud-700 mb-2">
-              <span class="w-2 h-2 rounded-full bg-emas-500"></span>
-              Visi
-            </div>
-            <h3 class="text-lg font-bold text-zamrud-900 mb-2">Melahirkan Generasi Qurani Berakhlak Mulia</h3>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Menjadi pusat pembinaan tahfizh Al-Quran yang ramah, terukur, dan berkelanjutan dalam mencetak penghafal Al-Quran yang mutqin (kuat hafalannya), fasih bacaannya, serta santun dalam berinteraksi di masyarakat.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-sage-50 border border-sage-200">
-            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zamrud-700 mb-2">
-              <span class="w-2 h-2 rounded-full bg-zamrud-600"></span>
-              Misi
-            </div>
-            <h3 class="text-lg font-bold text-zamrud-900 mb-2">Langkah Pembinaan Harian</h3>
-            <ul class="space-y-2 text-sm sm:text-base text-slate-600">
-              <li class="flex items-start gap-2.5">
-                <span class="text-emas-500 font-bold mt-0.5">•</span>
-                <span>Menyelenggarakan halaqah tahfizh dan murojaah rutin dengan target realistis sesuai kemampuan santri.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-emas-500 font-bold mt-0.5">•</span>
-                <span>Membiasakan bacaan bertajwid (tahsin) dan adab islami dalam keseharian.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-emas-500 font-bold mt-0.5">•</span>
-                <span>Menjalin komunikasi terbuka antara murabbi/asatidz dengan orang tua/wali santri.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Metode Hafalan / Pembinaan -->
-        <div class="p-6 sm:p-7 rounded-2xl bg-zamrud-50/70 border border-zamrud-100 mb-8">
-          <h3 class="text-lg font-bold text-zamrud-900 mb-4">Metode Hafalan &amp; Pembinaan</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-white p-4 rounded-xl border border-sage-200">
-              <p class="text-xs font-semibold text-emas-600 mb-1">TAHAP 01 · TALAQQI &amp; TAHSIN</p>
-              <h4 class="font-semibold text-zamrud-900 mb-1">Pembenahan Bacaan</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Penyamaan makhraj dan sifat huruf bersama pengajar sebelum mengunci ayat baru agar bacaan terjaga sejak awal.
-              </p>
-            </div>
-            <div class="bg-white p-4 rounded-xl border border-sage-200">
-              <p class="text-xs font-semibold text-emas-600 mb-1">TAHAP 02 · ZIYADAH TERUKUR</p>
-              <h4 class="font-semibold text-zamrud-900 mb-1">Setoran Bertahap</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Penambahan hafalan disesuaikan dengan usia, jenjang, dan kesibukan santri sehingga tidak membebani secara berlebihan.
-              </p>
-            </div>
-            <div class="bg-white p-4 rounded-xl border border-sage-200">
-              <p class="text-xs font-semibold text-emas-600 mb-1">TAHAP 03 · MUROJAAH &amp; TASMI'</p>
-              <h4 class="font-semibold text-zamrud-900 mb-1">Pengulangan Rutin</h4>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Pengulangan hafalan lama secara berkala dan setoran sambung-ayat (tasmi') untuk mengokohkan daya ingat jangka panjang.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Ringkasan Keunggulan Lembaga -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="p-5 rounded-2xl bg-white border border-sage-200">
-            <p class="text-sm font-bold text-zamrud-800">Halaqah Kecil &amp; Fokus</p>
-            <p class="mt-1 text-xs sm:text-sm text-slate-600">Pendampingan personal agar perkembangan tiap santri terpantau baik.</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-white border border-sage-200">
-            <p class="text-sm font-bold text-zamrud-800">Jadwal Fleksibel</p>
-            <p class="mt-1 text-xs sm:text-sm text-slate-600">Tersedia pilihan kelas anak, ikhwan, akhwat, dan pekerja/karyawan.</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-white border border-sage-200">
-            <p class="text-sm font-bold text-zamrud-800">Laporan Berkala</p>
-            <p class="mt-1 text-xs sm:text-sm text-slate-600">Catatan capaian setoran dan murojaah yang mudah dipantau wali santri.</p>
-          </div>
-          <div class="p-5 rounded-2xl bg-white border border-sage-200">
-            <p class="text-sm font-bold text-zamrud-800">Adab &amp; Karakter</p>
-            <p class="mt-1 text-xs sm:text-sm text-slate-600">Pembiasaan doa harian, sopan santun, dan kecintaan pada Al-Quran.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. BAGIAN KEGIATAN -->
-    <section id="kegiatan" class="no-print py-14 sm:py-20 bg-sage-50 border-b border-sage-200">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-emas-600">Agenda &amp; Program</span>
-            <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-zamrud-900">
-              Kegiatan Rutin Santri
-            </h2>
-            <p class="mt-2 text-slate-600 max-w-xl">
-              Saring jadwal kegiatan berdasarkan frekuensi untuk melihat ritme pembinaan di Rumah Tahfizh Cahaya Quran.
-            </p>
-          </div>
-
-          <!-- Tombol Filter Kategori (Semua, Harian, Mingguan/Bulanan) -->
-          <div role="group" aria-label="Filter kategori kegiatan" class="inline-flex flex-wrap gap-2 bg-white p-1.5 rounded-xl border border-sage-200 self-start">
-            <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-zamrud-700 text-white transition-colors">
-              Semua
-            </button>
-            <button type="button" data-filter="harian" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-sage-100 transition-colors">
-              Harian
-            </button>
-            <button type="button" data-filter="mingguan-bulanan" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-sage-100 transition-colors">
-              Mingguan/Bulanan
-            </button>
-          </div>
-        </div>
-
-        <!-- Daftar Kartu Kegiatan -->
-        <div id="kegiatan-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Kegiatan 1: Harian -->
-          <article data-category="harian" class="kegiatan-card bg-white p-6 rounded-2xl border border-sage-200 shadow-2xs flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-zamrud-50 text-zamrud-700 border border-zamrud-100">
-                  Harian · Pagi &amp; Sore
-                </span>
-                <span class="text-xs text-slate-500 font-medium">Senin – Jumat</span>
-              </div>
-              <h3 class="text-lg font-bold text-zamrud-900">Halaqah Tahfizh &amp; Murojaah</h3>
-              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                Sesi setoran hafalan baru (ziyadah) dan pengulangan hafalan lama (murojaah) bersama pembimbing halaqah dalam kelompok kecil.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-sage-100 text-xs text-slate-500">
-              Sasaran: Anak, Remaja, Ikhwan, Akhwat &amp; Kelas Karyawan
-            </div>
-          </article>
-
-          <!-- Kegiatan 2: Harian -->
-          <article data-category="harian" class="kegiatan-card bg-white p-6 rounded-2xl border border-sage-200 shadow-2xs flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-zamrud-50 text-zamrud-700 border border-zamrud-100">
-                  Harian · Terintegrasi Halaqah
-                </span>
-                <span class="text-xs text-slate-500 font-medium">Senin – Jumat</span>
-              </div>
-              <h3 class="text-lg font-bold text-zamrud-900">Tahsin &amp; Adab</h3>
-              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                Pembinaan ketepatan makhrajul huruf, hukum tajwid, serta praktik adab harian seperti adab kepada guru, orang tua, dan sesama santri.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-sage-100 text-xs text-slate-500">
-              Sasaran: Seluruh Jenjang Santri
-            </div>
-          </article>
-
-          <!-- Kegiatan 3: Mingguan/Bulanan -->
-          <article data-category="mingguan-bulanan" class="kegiatan-card bg-white p-6 rounded-2xl border border-sage-200 shadow-2xs flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emas-100 text-emas-600 border border-emas-400/30">
-                  Mingguan / Bulanan · Evaluasi
-                </span>
-                <span class="text-xs text-slate-500 font-medium">Pekan Ke-4 &amp; Wisuda Berkala</span>
-              </div>
-              <h3 class="text-lg font-bold text-zamrud-900">Tasmi' &amp; Wisuda / Evaluasi</h3>
-              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                Uji hafalan sekali duduk (tasmi'), evaluasi capaian target juz/surah, serta apresiasi wisuda tahfizh bagi santri yang menuntaskan target.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-sage-100 text-xs text-slate-500">
-              Sasaran: Santri Berprestasi &amp; Evaluasi Semesteran
-            </div>
-          </article>
-
-          <!-- Kegiatan 4: Mingguan/Bulanan -->
-          <article data-category="mingguan-bulanan" class="kegiatan-card bg-white p-6 rounded-2xl border border-sage-200 shadow-2xs flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emas-100 text-emas-600 border border-emas-400/30">
-                  Mingguan / Bulanan · Kebersamaan
-                </span>
-                <span class="text-xs text-slate-500 font-medium">Akhir Pekan / Bulanan</span>
-              </div>
-              <h3 class="text-lg font-bold text-zamrud-900">Kajian / Kegiatan Santri</h3>
-              <p class="mt-2 text-sm text-slate-600 leading-relaxed">
-                Kajian tadabbur ayat, kisah teladan, muhasabah, serta kegiatan kebersamaan santri dan wali santri untuk memperkuat ukhuwah.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-sage-100 text-xs text-slate-500">
-              Sasaran: Santri &amp; Orang Tua / Wali
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. BAGIAN PPDB (PENERIMAAN PESERTA DIDIK BARU) -->
-    <section id="ppdb" class="py-14 sm:py-20 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-10 no-print">
-          <span class="text-xs font-semibold uppercase tracking-wider text-emas-600">Penerimaan Peserta Didik Baru</span>
-          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-zamrud-900">
-            Formulir Pendaftaran Santri Baru
-          </h2>
-          <p class="mt-2 text-slate-600">
-            Lengkapi data calon santri di bawah ini. Setelah dikirim, ringkasan pendaftaran akan muncul dan dapat disalin ke WhatsApp admin atau dicetak.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Formulir Ringan & Cepat (tanpa pre-fill otomatis) -->
-          <form id="ppdb-form" novalidate class="no-print lg:col-span-7 bg-sage-50 p-6 sm:p-8 rounded-2xl border border-sage-200 space-y-5">
-            <div id="form-error-msg" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700" role="alert"></div>
-
-            <!-- Nama Calon Santri -->
-            <div>
-              <label for="namaSantri" class="block text-sm font-semibold text-zamrud-900 mb-1.5">
-                Nama Calon Santri <span class="text-red-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="namaSantri"
-                name="namaSantri"
-                autocomplete="off"
-                placeholder="Masukkan nama lengkap calon santri"
-                required
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-zamrud-600 focus:border-zamrud-600"
-              />
-            </div>
-
-            <!-- Usia / Jenjang -->
-            <div>
-              <label for="usiaJenjang" class="block text-sm font-semibold text-zamrud-900 mb-1.5">
-                Usia / Jenjang <span class="text-red-600">*</span>
-              </label>
-              <input
-                type="text"
-                id="usiaJenjang"
-                name="usiaJenjang"
-                autocomplete="off"
-                placeholder="Contoh: 9 tahun / SD Kelas 3 atau Dewasa"
-                required
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-zamrud-600 focus:border-zamrud-600"
-              />
-            </div>
-
-            <!-- Nama Orang Tua / Wali & No. WhatsApp -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="namaWali" class="block text-sm font-semibold text-zamrud-900 mb-1.5">
-                  Nama Orang Tua / Wali <span class="text-red-600">*</span>
-                </label>
-                <input
-                  type="text"
-                  id="namaWali"
-                  name="namaWali"
-                  autocomplete="off"
-                  placeholder="Nama ayah, ibu, atau wali"
-                  required
-                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-zamrud-600 focus:border-zamrud-600"
-                />
-              </div>
-
-              <div>
-                <label for="noWa" class="block text-sm font-semibold text-zamrud-900 mb-1.5">
-                  No. WhatsApp <span class="text-red-600">*</span>
-                </label>
-                <input
-                  type="tel"
-                  id="noWa"
-                  name="noWa"
-                  autocomplete="off"
-                  placeholder="Contoh: 081234567890"
-                  required
-                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-zamrud-600 focus:border-zamrud-600"
-                />
-              </div>
-            </div>
-
-            <!-- Program Pilihan -->
-            <div>
-              <label for="programPilihan" class="block text-sm font-semibold text-zamrud-900 mb-1.5">
-                Program Pilihan <span class="text-red-600">*</span>
-              </label>
-              <select
-                id="programPilihan"
-                name="programPilihan"
-                required
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-zamrud-600 focus:border-zamrud-600"
-              >
-                <option value="">-- Pilih Program --</option>
-                <option value="Reguler">Reguler</option>
-                <option value="Akhwat">Akhwat</option>
-                <option value="Ikhwan">Ikhwan</option>
-                <option value="Karyawan">Karyawan</option>
-                <option value="Anak">Anak</option>
-              </select>
-            </div>
-
-            <!-- Catatan Tambahan -->
-            <div>
-              <label for="catatanTambahan" class="block text-sm font-semibold text-zamrud-900 mb-1.5">
-                Catatan Tambahan (Opsional)
-              </label>
-              <textarea
-                id="catatanTambahan"
-                name="catatanTambahan"
-                rows="3"
-                placeholder="Misalnya: hafalan saat ini sudah beberapa surah pendek, atau preferensi waktu belajar"
-                class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-zamrud-600 focus:border-zamrud-600"
-              ></textarea>
-            </div>
-
-            <!-- Tombol Submit -->
-            <div class="pt-1 flex flex-wrap items-center gap-3">
-              <button
-                type="submit"
-                class="px-6 py-3 rounded-xl bg-zamrud-700 hover:bg-zamrud-800 text-white font-semibold text-sm sm:text-base shadow-sm transition-colors cursor-pointer"
-              >
-                Kirim Pendaftaran
-              </button>
-              <button
-                type="reset"
-                id="reset-form-btn"
-                class="px-4 py-3 rounded-xl bg-white hover:bg-sage-100 text-slate-700 border border-slate-300 font-medium text-sm transition-colors cursor-pointer"
-              >
-                Kosongkan Form
-              </button>
-            </div>
-          </form>
-
-          <!-- Kartu Ringkasan Pendaftaran -->
-          <div id="ppdb-summary-card" class="lg:col-span-5 bg-white p-6 sm:p-7 rounded-2xl border border-sage-200 shadow-sm">
-            <div class="flex items-center justify-between gap-2 pb-4 border-b border-sage-100">
-              <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-emas-600">Ringkasan PPDB</span>
-                <h3 class="text-lg font-bold text-zamrud-900">Data Calon Santri</h3>
-              </div>
-              <span id="status-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-sage-100 text-zamrud-800">
-                Menunggu Isian
-              </span>
-            </div>
-
-            <!-- Tampilan kosong sebelum disubmit -->
-            <div id="summary-placeholder" class="py-10 text-center text-sm text-slate-500">
-              Formulir belum dikirim. Isi data di samping lalu klik <strong>Kirim Pendaftaran</strong> untuk melihat ringkasan, menyalin pesan WhatsApp, atau mencetak bukti pendaftaran.
-            </div>
-
-            <!-- Konten ringkasan setelah disubmit -->
-            <div id="summary-content" class="hidden pt-4 space-y-3 text-sm">
-              <div class="flex justify-between gap-4 py-1.5 border-b border-slate-100">
-                <span class="text-slate-500 shrink-0">Nama Calon Santri</span>
-                <span id="res-nama-santri" class="font-semibold text-slate-900 text-right preserve-case"></span>
-              </div>
-              <div class="flex justify-between gap-4 py-1.5 border-b border-slate-100">
-                <span class="text-slate-500 shrink-0">Usia / Jenjang</span>
-                <span id="res-usia-jenjang" class="font-medium text-slate-800 text-right preserve-case"></span>
-              </div>
-              <div class="flex justify-between gap-4 py-1.5 border-b border-slate-100">
-                <span class="text-slate-500 shrink-0">Orang Tua / Wali</span>
-                <span id="res-nama-wali" class="font-medium text-slate-800 text-right preserve-case"></span>
-              </div>
-              <div class="flex justify-between gap-4 py-1.5 border-b border-slate-100">
-                <span class="text-slate-500 shrink-0">No. WhatsApp</span>
-                <span id="res-no-wa" class="font-medium text-slate-800 text-right"></span>
-              </div>
-              <div class="flex justify-between gap-4 py-1.5 border-b border-slate-100">
-                <span class="text-slate-500 shrink-0">Program Pilihan</span>
-                <span id="res-program" class="font-semibold text-zamrud-700 text-right"></span>
-              </div>
-              <div class="py-1.5">
-                <span class="block text-slate-500 mb-1">Catatan Tambahan</span>
-                <p id="res-catatan" class="text-slate-800 bg-sage-50 p-3 rounded-xl border border-sage-100 preserve-case"></p>
-              </div>
-
-              <!-- Pesan notifikasi salin teks (pengganti alert) -->
-              <div id="copy-feedback" class="hidden p-2.5 rounded-xl bg-zamrud-50 border border-zamrud-200 text-xs font-medium text-zamrud-800" role="status"></div>
-
-              <!-- Tombol Salin Ringkasan WA & Cetak -->
-              <div class="no-print pt-3 flex flex-col sm:flex-row gap-2.5">
-                <button
-                  type="button"
-                  id="copy-wa-btn"
-                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zamrud-700 hover:bg-zamrud-800 text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                  Salin Teks untuk WA Admin
-                </button>
-                <button
-                  type="button"
-                  id="print-btn"
-                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emas-100 hover:bg-emas-400/25 text-emas-600 border border-emas-400/40 font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                  </svg>
-                  Cetak Ringkasan
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 6. FOOTER: KONTAK, LOKASI & PANDUAN DOMAIN GRATIS -->
-  <footer class="no-print bg-zamrud-900 text-sage-100 pt-14 pb-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b border-zamrud-800">
-        <!-- Informasi Kontak & Lokasi -->
-        <div class="lg:col-span-5 space-y-4">
-          <h2 class="text-xl font-bold text-white">Rumah Tahfizh Cahaya Quran</h2>
-          <p class="text-sm text-sage-200 leading-relaxed">
-            Lembaga pembinaan Al-Quran terbuka untuk masyarakat umum dengan pendekatan terarah, hangat, dan berkelanjutan.
-          </p>
-          <div class="space-y-2.5 text-sm">
-            <div>
-              <span class="block text-xs uppercase tracking-wider text-emas-400 font-semibold">Lokasi</span>
-              <span class="text-sage-100">Jl. Cahaya Quran No. 12, Kelurahan Harmoni, Kecamatan Damai</span>
-            </div>
-            <div>
-              <span class="block text-xs uppercase tracking-wider text-emas-400 font-semibold">Kontak &amp; Layanan PPDB</span>
-              <span class="text-sage-100">WhatsApp Admin: 0812-0000-0114 · Email: halo@cahayalquran.web.app</span>
-            </div>
-            <div>
-              <span class="block text-xs uppercase tracking-wider text-emas-400 font-semibold">Jam Pelayanan</span>
-              <span class="text-sage-100">Senin – Sabtu, 07.30 – 17.30 WIB</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panduan Singkat Mengaktifkan Domain Gratis -->
-        <div class="lg:col-span-7 bg-zamrud-800/70 p-6 rounded-2xl border border-zamrud-700">
-          <div class="flex items-center gap-2 mb-2">
-            <span class="text-emas-400 font-bold">✦</span>
-            <h3 class="text-base sm:text-lg font-bold text-white">
-              Panduan Singkat Mengaktifkan Domain &amp; Hosting Gratis
-            </h3>
-          </div>
-          <p class="text-xs sm:text-sm text-sage-200 mb-4">
-            Website ini berupa satu berkas HTML mandiri sehingga bisa langsung dipublikasikan secara gratis tanpa biaya server bulanan:
-          </p>
-          <ol class="space-y-2.5 text-xs sm:text-sm text-sage-100 list-decimal list-inside">
-            <li>
-              <strong class="text-white">GitHub Pages / Cloudflare Pages:</strong> Simpan kode sebagai <code class="px-1.5 py-0.5 rounded bg-zamrud-900 text-emas-400">index.html</code> di repositori GitHub atau unggah langsung ke Cloudflare Pages untuk mendapatkan alamat gratis <code class="px-1.5 py-0.5 rounded bg-zamrud-900 text-emas-400">*.pages.dev</code> atau <code class="px-1.5 py-0.5 rounded bg-zamrud-900 text-emas-400">*.github.io</code>.
-            </li>
-            <li>
-              <strong class="text-white">Firebase Hosting:</strong> Gunakan Firebase Hosting gratis untuk menerbitkan situs dengan subdomain <code class="px-1.5 py-0.5 rounded bg-zamrud-900 text-emas-400">cahayalquran.web.app</code> lengkap dengan sertifikat SSL otomatis.
-            </li>
-            <li>
-              <strong class="text-white">Google Apps Script / Domain Gratis Tambahan:</strong> Untuk menghubungkan formulir PPDB ke Google Sheets secara gratis, buat Web App di Google Apps Script lalu arahkan pengiriman data dari form ke endpoint tersebut. Anda juga dapat menghubungkan subdomain/domain gratis (seperti <code class="px-1.5 py-0.5 rounded bg-zamrud-900 text-emas-400">.my.id</code> saat promo atau subdomain gratis penyedia DNS) ke panel hosting Anda.
-            </li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sage-200">
-        <p>© <span id="tahun-sekarang">2026</span> Rumah Tahfizh Cahaya Quran. Seluruh hak cipta dilindungi.</p>
-        <p>Alamat domain contoh: <span class="text-emas-400 font-medium">cahayalquran.web.app</span></p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Logika Interaktif: Filter Kegiatan, Validasi & Ringkasan PPDB, Salin WA, dan Cetak -->
-  <script>
-    (function () {
-      'use strict';
-
-      // Perbarui tahun pada footer secara aman jika tersedia
-      const yearEl = document.getElementById('tahun-sekarang');
-      if (yearEl) {
-        yearEl.textContent = String(new Date().getFullYear());
-      }
-
-      // -------------------------------------------------------------------------
-      // 1. FILTER KATEGORI KEGIATAN (Semua, Harian, Mingguan/Bulanan)
-      // -------------------------------------------------------------------------
-      const filterButtons = document.querySelectorAll('.filter-btn');
-      const kegiatanCards = document.querySelectorAll('.kegiatan-card');
-
-      filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const selectedCategory = btn.getAttribute('data-filter');
-
-          // Perbarui gaya tombol aktif
-          filterButtons.forEach((otherBtn) => {
-            const isActive = otherBtn === btn;
-            otherBtn.classList.toggle('bg-zamrud-700', isActive);
-            otherBtn.classList.toggle('text-white', isActive);
-            otherBtn.classList.toggle('font-semibold', isActive);
-            otherBtn.classList.toggle('text-slate-700', !isActive);
-            otherBtn.classList.toggle('hover:bg-sage-100', !isActive);
-            otherBtn.classList.toggle('font-medium', !isActive);
-          });
-
-          // Tampilkan atau sembunyikan kartu kegiatan tanpa reload halaman
-          kegiatanCards.forEach((card) => {
-            const cardCategory = card.getAttribute('data-category');
-            const shouldShow = selectedCategory === 'all' || cardCategory === selectedCategory;
-            card.classList.toggle('hidden', !shouldShow);
-          });
-        });
-      });
-
-      // -------------------------------------------------------------------------
-      // 2. FORMULIR PPDB, RINGKASAN, SALIN TEKS WHATSAPP & CETAK
-      // -------------------------------------------------------------------------
-      const ppdbForm = document.getElementById('ppdb-form');
-      const resetFormBtn = document.getElementById('reset-form-btn');
-      const errorBox = document.getElementById('form-error-msg');
-
-      const summaryPlaceholder = document.getElementById('summary-placeholder');
-      const summaryContent = document.getElementById('summary-content');
-      const statusBadge = document.getElementById('status-badge');
-
-      const resNamaSantri = document.getElementById('res-nama-santri');
-      const resUsiaJenjang = document.getElementById('res-usia-jenjang');
-      const resNamaWali = document.getElementById('res-nama-wali');
-      const resNoWa = document.getElementById('res-no-wa');
-      const resProgram = document.getElementById('res-program');
-      const resCatatan = document.getElementById('res-catatan');
-
-      const copyWaBtn = document.getElementById('copy-wa-btn');
-      const printBtn = document.getElementById('print-btn');
-      const copyFeedback = document.getElementById('copy-feedback');
-
-      let latestWaText = '';
-
-      /**
-       * Menampilkan pesan kesalahan validasi form secara ramah tanpa alert()
-       */
-      function showError(message) {
-        if (!errorBox) return;
-        errorBox.textContent = message;
-        errorBox.classList.remove('hidden');
-        errorBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-
-      function clearError() {
-        if (!errorBox) return;
-        errorBox.textContent = '';
-        errorBox.classList.add('hidden');
-      }
-
-      /**
-       * Menyusun format teks ringkasan untuk dikirim ke WhatsApp admin
-       */
-      function buildWhatsAppMessage(data) {
-        return [
-          'Assalamu\'alaikum Warahmatullahi Wabarakatuh,',
-          'Saya ingin mendaftarkan calon santri di *Rumah Tahfizh Cahaya Quran*:',
-          '',
-          `• Nama Calon Santri: ${data.namaSantri}`,
-          `• Usia / Jenjang: ${data.usiaJenjang}`,
-          `• Nama Orang Tua/Wali: ${data.namaWali}`,
-          `• No. WhatsApp: ${data.noWa}`,
-          `• Program Pilihan: ${data.programPilihan}`,
-          `• Catatan Tambahan: ${data.catatanTambahan || '-'}`,
-          '',
-          'Mohon informasi langkah selanjutnya. Jazakumullahu khairan.'
-        ].join('\n');
-      }
-
-      if (ppdbForm) {
-        ppdbForm.addEventListener('submit', (event) => {
-          event.preventDefault();
-          clearError();
-          if (copyFeedback) copyFeedback.classList.add('hidden');
-
-          try {
-            // Mengambil nilai input apa adanya (menjaga kapitalisasi nama asli)
-            const namaSantri = document.getElementById('namaSantri').value.trim();
-            const usiaJenjang = document.getElementById('usiaJenjang').value.trim();
-            const namaWali = document.getElementById('namaWali').value.trim();
-            const noWa = document.getElementById('noWa').value.trim();
-            const programPilihan = document.getElementById('programPilihan').value.trim();
-            const catatanTambahan = document.getElementById('catatanTambahan').value.trim();
-
-            if (!namaSantri) {
-              showError('Mohon isi Nama Calon Santri terlebih dahulu.');
-              return;
-            }
-            if (!usiaJenjang) {
-              showError('Mohon isi Usia / Jenjang calon santri.');
-              return;
-            }
-            if (!namaWali) {
-              showError('Mohon isi Nama Orang Tua / Wali.');
-              return;
-            }
-            // Validasi nomor WhatsApp minimal 8 digit angka
-            const digitsOnly = noWa.replace(/\D/g, '');
-            if (!noWa || digitsOnly.length < 8) {
-              showError('Mohon masukkan No. WhatsApp yang valid (minimal 8 digit).');
-              return;
-            }
-            if (!programPilihan) {
-              showError('Mohon pilih Program Pilihan terlebih dahulu.');
-              return;
-            }
-
-            const formData = {
-              namaSantri,
-              usiaJenjang,
-              namaWali,
-              noWa,
-              programPilihan,
-              catatanTambahan
-            };
-
-            // Tampilkan data pada kartu ringkasan
-            resNamaSantri.textContent = formData.namaSantri;
-            resUsiaJenjang.textContent = formData.usiaJenjang;
-            resNamaWali.textContent = formData.namaWali;
-            resNoWa.textContent = formData.noWa;
-            resProgram.textContent = formData.programPilihan;
-            resCatatan.textContent = formData.catatanTambahan || 'Tidak ada catatan tambahan.';
-
-            latestWaText = buildWhatsAppMessage(formData);
-
-            summaryPlaceholder.classList.add('hidden');
-            summaryContent.classList.remove('hidden');
-
-            if (statusBadge) {
-              statusBadge.textContent = 'Tercatat Sementara';
-              statusBadge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-zamrud-100 text-zamrud-800';
-            }
-
-            document.getElementById('ppdb-summary-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          } catch (err) {
-            showError('Terjadi kendala saat memproses pendaftaran. Silakan periksa kembali isian Anda.');
-          }
-        });
-      }
-
-      if (resetFormBtn) {
-        resetFormBtn.addEventListener('click', () => {
-          clearError();
-          if (copyFeedback) copyFeedback.classList.add('hidden');
-        });
-      }
-
-      // Salin teks ringkasan ke clipboard menggunakan execCommand agar kompatibel di iframe
-      if (copyWaBtn) {
-        copyWaBtn.addEventListener('click', () => {
-          if (!latestWaText || !copyFeedback) return;
-
-          try {
-            const tempTextarea = document.createElement('textarea');
-            tempTextarea.value = latestWaText;
-            tempTextarea.setAttribute('readonly', '');
-            tempTextarea.style.position = 'fixed';
-            tempTextarea.style.top = '-9999px';
-            document.body.appendChild(tempTextarea);
-            tempTextarea.select();
-
-            const copied = document.execCommand('copy');
-            document.body.removeChild(tempTextarea);
-
-            if (copied) {
-              copyFeedback.textContent = 'Ringkasan pendaftaran berhasil disalin. Silakan tempel (paste) ke chat WhatsApp admin.';
-              copyFeedback.className = 'p-2.5 rounded-xl bg-zamrud-50 border border-zamrud-200 text-xs font-medium text-zamrud-800';
-            } else {
-              copyFeedback.textContent = 'Gagal menyalin otomatis. Anda dapat memilih dan menyalin ringkasan secara manual.';
-              copyFeedback.className = 'p-2.5 rounded-xl bg-emas-100 border border-emas-400/40 text-xs font-medium text-emas-600';
-            }
-            copyFeedback.classList.remove('hidden');
-          } catch (err) {
-            copyFeedback.textContent = 'Browser membatasi akses salin otomatis. Silakan salin teks ringkasan secara manual.';
-            copyFeedback.className = 'p-2.5 rounded-xl bg-emas-100 border border-emas-400/40 text-xs font-medium text-emas-600';
-            copyFeedback.classList.remove('hidden');
-          }
-        });
-      }
-
-      // Cetak halaman / ringkasan pendaftaran
-      if (printBtn) {
-        printBtn.addEventListener('click', () => {
-          try {
-            window.print();
-          } catch (err) {
-            if (copyFeedback) {
-              copyFeedback.textContent = 'Fitur cetak tidak dapat dibuka pada tampilan ini. Coba buka halaman langsung di browser.';
-              copyFeedback.className = 'p-2.5 rounded-xl bg-emas-100 border border-emas-400/40 text-xs font-medium text-emas-600';
-              copyFeedback.classList.remove('hidden');
-            }
-          }
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
