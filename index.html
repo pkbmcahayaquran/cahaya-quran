@@ -129,6 +129,7 @@
       display: flex;
       flex-direction: column;
       line-height: 1.25;
+      text-align: left;
     }
 
     .brand-name {
@@ -271,6 +272,7 @@
       max-width: 720px;
       color: var(--hijau-muda);
       margin-bottom: 24px;
+      text-align: justify;
     }
 
     .hero-actions {
@@ -362,13 +364,24 @@
       color: var(--teks-redup);
       margin-bottom: 24px;
       max-width: 780px;
+      text-align: justify;
     }
 
-    /* Profil */
-    .grid-2 {
+    /* Profil Lembaga: Kiri Profil, Kanan Visi & Misi */
+    .profil-layout {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
+      grid-template-columns: minmax(280px, 1.05fr) minmax(300px, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .profil-info .subjudul-bagian {
+      margin-bottom: 0;
+    }
+
+    .visi-misi-stack {
+      display: grid;
+      gap: 18px;
     }
 
     .kartu {
@@ -399,9 +412,17 @@
       font-size: 1.1rem;
     }
 
+    .kartu p {
+      text-align: justify;
+    }
+
     .kartu ul {
       padding-left: 18px;
       color: #374151;
+    }
+
+    .kartu li {
+      text-align: justify;
     }
 
     .kartu li + li {
@@ -477,6 +498,7 @@
       margin-top: 8px;
       font-size: 0.85rem;
       color: #6b7280;
+      text-align: center;
     }
 
     .ppdb-grid {
@@ -533,6 +555,7 @@
       font-size: 0.95rem;
       color: #111827;
       min-height: 150px;
+      text-align: left;
     }
 
     .pesan-status {
@@ -569,6 +592,7 @@
     .daftar-kontak li {
       padding-bottom: 10px;
       border-bottom: 1px solid #e2e8f0;
+      text-align: justify;
     }
 
     .daftar-kontak li:last-child {
@@ -591,6 +615,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      text-align: left !important;
     }
 
     .medsos-handle {
@@ -605,6 +630,10 @@
       gap: 10px;
       margin-top: 10px;
       color: var(--teks-utama);
+    }
+
+    .donasi-list li {
+      text-align: justify;
     }
 
     .donasi-rek {
@@ -626,6 +655,13 @@
       font-size: 0.88rem;
       color: var(--hijau-muda);
       border-top: 3px solid var(--emas-aksen);
+    }
+
+    @media (max-width: 820px) {
+      .profil-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
     }
 
     @media (max-width: 640px) {
@@ -731,7 +767,7 @@
   <div class="top-announcement">
     <div class="announcement-inner">
       <span class="announcement-badge">Info PPDB</span>
-      <span>Pendaftaran telah dibuka.</span>
+      <span>Pendaftaran Santri Baru Rumah Tahfizh Cahaya Quran (PKBM • Khusus Akhwat) telah dibuka.</span>
       <a href="#ppdb" class="announcement-link">Daftar Sekarang →</a>
     </div>
   </div>
@@ -746,6 +782,7 @@
         />
         <span class="brand-text">
           <span class="brand-name">Rumah Tahfizh Cahaya Quran</span>
+          <span class="brand-tagline">Tempat bertumbuh generasi qurani, Hafal, Faham, Amalkan</span>
         </span>
       </a>
 
@@ -763,7 +800,8 @@
       <span class="hero-tag">PKBM • Khusus Akhwat • Boarding &amp; Fullday</span>
       <h1>Rumah Tahfizh Cahaya Quran (RTCQ)</h1>
       <p>
-        "Tempat bertumbuh generasi Qurani Hafal, Paham, Amalkan!"
+        "Tempat bertumbuh generasi Qurani Hafal, Paham, Amalkan" adalah lembaga pendidikan dengan jenjang PKBM yang mempunyai program Tahfizh Quran (Khusus Akhwat)
+        Boarding dan Fullday, dengan target hafalan 30 Juz mutqin, program bimbingan Psikolog Remaja, dan menitik beratkan pada pengajaran Tahfizhul Quran, Tauhid dan Adab.
       </p>
       <div class="hero-actions">
         <a href="#ppdb" class="btn btn-primary">Daftar PPDB Sekarang</a>
@@ -773,28 +811,31 @@
 
   <section id="profil" class="bagian">
     <div class="container">
-      <h2 class="judul-bagian">Profil Lembaga</h2>
-      <p class="subjudul-bagian">
-        Rumah Tahfizh Cahaya Quran adalah lembaga pendidikan dengan jenjang PKBM yang mempunyai program Tahfizh Quran (Khusus Akhwat)
-        Boarding dan Fullday, dengan target hafalan 30 Juz mutqin, program bimbingan Psikolog remaja yang menitik beratkan pada pengajaran Tahfizhul Quran, Tauhid dan Adab.
-        Tenaga pengajar utama adalah murid dari Syaikhah Ahlan Al Yamaniyah dan Syaikhah Su'ad Naji Al-Quh, serta lulusan dari lembaga pendidikan tinggi dalam dan luar negri.
-      </p>
-
-      <div class="grid-2">
-        <div class="kartu">
-          <h3>Visi</h3>
-          <p>
-            Mewujudkan generasi Qurani yang berakhlak mulia, kuat hafalannya, dan mengamalkan nilai Al-Quran dalam kehidupan sehari-hari.
+      <div class="profil-layout">
+        <div class="profil-info">
+          <h2 class="judul-bagian">Profil Lembaga</h2>
+          <p class="subjudul-bagian">
+            Rumah Tahfizh Cahaya Quran Alhamdulillah menitik beratkan kepada tahfizh Al-Quran dengan tenaga pengajar utama adalah murid dari Syaikhah Ahlan Al Yamaniyah dan Syaikhah Su'ad Naji Al-Quh,
+            serta lulusan dari lembaga pendidikan tinggi dalam dan luar negri.
           </p>
         </div>
 
-        <div class="kartu kartu-aksen-emas">
-          <h3>Misi &amp; Program Utama</h3>
-          <ul>
-            <li>Menanamkan kecintaan kepada Al-Quran sejak dini dengan pendekatan yang ramah.</li>
-            <li>Membina bacaan sesuai kaidah tajwid dan murajaah hafalan secara konsisten.</li>
-            <li>Membiasakan adab, doa harian, dan akhlak terpuji di lingkungan belajar.</li>
-          </ul>
+        <div class="visi-misi-stack">
+          <div class="kartu">
+            <h3>Visi</h3>
+            <p>
+              Mewujudkan generasi Qurani yang berakhlak mulia, kuat hafalannya, dan mengamalkan nilai Al-Quran dalam kehidupan sehari-hari.
+            </p>
+          </div>
+
+          <div class="kartu kartu-aksen-emas">
+            <h3>Misi &amp; Program Utama</h3>
+            <ul>
+              <li>Menanamkan kecintaan kepada Al-Quran sejak dini dengan pendekatan yang ramah.</li>
+              <li>Membina bacaan sesuai kaidah tajwid dan murajaah hafalan secara konsisten.</li>
+              <li>Membiasakan adab, doa harian, dan akhlak terpuji di lingkungan belajar.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -898,7 +939,7 @@
   <section id="kontak" class="bagian">
     <div class="container">
       <h2 class="judul-bagian">Kontak</h2>
-      <p class="subjudul-bagian">--------------------</p>
+      <p class="subjudul-bagian">Hubungi kami di.</p>
 
       <div class="kontak-grid">
         <div class="kartu kartu-aksen-emas">
