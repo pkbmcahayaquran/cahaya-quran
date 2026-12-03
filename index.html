@@ -575,7 +575,14 @@
     }
 
     .kartu-kontak {
-      border-top-color: var(--emas-aksen);
+      background-color: #fffbeb;
+      border-color: rgba(245, 158, 11, 0.45);
+      border-top-color: var(--hijau-sekunder);
+      font-size: 0.9rem;
+    }
+
+    .kartu-kontak h3 {
+      font-size: 1rem;
     }
 
     .kartu-donasi {
@@ -592,13 +599,16 @@
     .daftar-kontak {
       list-style: none;
       display: grid;
-      gap: 14px;
+      gap: 10px;
+      margin-top: 10px;
       color: var(--teks-utama);
+      font-size: 0.88rem;
+      line-height: 1.5;
     }
 
     .daftar-kontak li {
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(180, 83, 9, 0.16);
       text-align: justify;
     }
 
@@ -607,37 +617,38 @@
       border-bottom: none;
     }
 
-    .daftar-kontak a {
-      color: var(--hijau-sekunder);
+    .kontak-baris {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
       font-weight: 600;
-      text-decoration: none;
-      word-break: break-word;
-    }
-
-    .daftar-kontak a:hover {
-      text-decoration: underline;
-    }
-
-    .medsos-item {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      text-align: left !important;
-    }
-
-    .medsos-handle {
-      font-size: 0.92rem;
       color: var(--teks-utama);
-      font-weight: 600;
+    }
+
+    .ikon-kontak {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ikon-kontak svg {
+      width: 18px;
+      height: 18px;
+      display: block;
     }
 
     .donasi-list {
       list-style: none;
       display: grid;
-      gap: 9px;
-      margin-top: 10px;
+      gap: 5px;
+      margin-top: 8px;
       color: var(--teks-utama);
       font-size: 0.88rem;
+      line-height: 1.45;
     }
 
     .donasi-list li {
@@ -656,8 +667,8 @@
 
     .donasi-rek {
       display: inline-block;
-      margin-top: 4px;
-      padding: 6px 12px;
+      margin-top: 2px;
+      padding: 5px 12px;
       background-color: var(--putih);
       border: 1px solid rgba(180, 83, 9, 0.35);
       border-radius: 6px;
@@ -878,7 +889,9 @@
         <div class="profil-info">
           <h2 class="judul-bagian">Profil RTCQ</h2>
           <p class="subjudul-bagian">
-            Rumah Tahfizh Cahaya Quran (RTCQ) adalah lembaga pendidikan jenjang PKBM khusus akhwat (program Boarding & Fullday) yang berkomitmen mencetak generasi penghafal Al-Qur'an 30 juz mutqin. Kurikulum kami mengintegrasikan pengajaran Tahfizhul Quran, Tauhid, dan Adab yang didukung oleh layanan bimbingan psikologi remaja. Seluruh kegiatan belajar dibina oleh para pengajar yang kompeten di bidangnya dan berpengalaman, serta merupakan lulusan perguruan tinggi dalam dan luar negeri. Sementara itu, tenaga pengajar utama kami adalah murid dari Syaikhah Ahlan Al-Yamaniyah dan Syaikhah Su'ad Naji Al-Quh. Pengasuhan RTCQ berada langsung di bawah bimbingan Ustadz Rendi Rustandi Hafizhahullah, yang memiliki sanad Al-Qur'an enam riwayat dari Syaikh Abdul Karim Silmi Al-Jazairy.
+            Rumah Tahfizh Cahaya Quran adalah lembaga pendidikan dengan jenjang PKBM yang mempunyai program Tahfizh Quran (Khusus Akhwat), Boarding dan Fullday 
+            dengan target hafalan 30 Juz mutqin, dengan program bimbingan psikolog remaja, dan menitik beratkan pada pengajaran Tahfizhul Quran, Tauhid dan Adab.
+            Tenaga pengajar utama adalah murid dari Syaikhah Ahlan Al Yamaniyah dan Syaikhah Su'ad Naji Al-Quh, serta lulusan dari lembaga pendidikan tinggi dalam dan luar negri.
           </p>
         </div>
 
@@ -1002,24 +1015,54 @@
     <div class="container">
       <h2 class="judul-bagian">Kontak</h2>
       <div class="kontak-grid">
-        <div class="kartu kartu-aksen-emas">
-          <h3>Informasi &amp; Follow Media Sosial Kami</h3>
+        <div class="kartu kartu-kontak">
+          <h3>Informasi &amp; Media Sosial Kami</h3>
           <ul class="daftar-kontak">
-            <li>
-              <strong>Nomor Admin :</strong>
-              <a href="https://wa.me/6285195904158" target="_blank" rel="noopener noreferrer">+6285195904158</a>
-            </li>
             <li>
               <strong>Alamat RTCQ :</strong>
               Jl. Abu Bakar Ash Siddiq Blok A1. No 58 Kelurahan Rancanumpang Kecamatan Gedebage Kota Bandung 40294.
             </li>
-            <li class="medsos-item">
-              <span class="medsos-handle"><strong>YouTube :</strong> @rtcq_bandung</span>
-              <a href="https://www.youtube.com/@rtcq_bandung" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@rtcq_bandung</a>
+            <li>
+              <span class="kontak-baris">
+                <span class="ikon-kontak" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <circle cx="16" cy="16" r="15" fill="#25d366" />
+                    <path fill="#ffffff" d="M22.8 9.2A9.5 9.5 0 0 0 7.7 20.6L6.4 25.4l5-1.3a9.5 9.5 0 0 0 4.5 1.1h.1a9.5 9.5 0 0 0 6.8-16zm-6.8 14.4h-.1a7.9 7.9 0 0 1-4-1.1l-.3-.2-3 .8.8-2.9-.2-.3a7.9 7.9 0 1 1 6.8 3.7zm4.3-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.6-1.3-.8-1.8-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.5-.3z" />
+                  </svg>
+                </span>
+                <span>+6285195904158</span>
+              </span>
             </li>
-            <li class="medsos-item">
-              <span class="medsos-handle"><strong>Instagram :</strong> @rtcq_bandung.official</span>
-              <a href="https://www.instagram.com/rtcq_bandung.official?dmpr=MTBkZjNwNHE2OTg5bg==" target="_blank" rel="noopener noreferrer">https://www.instagram.com/rtcq_bandung.official?dmpr=MTBkZjNwNHE2OTg5bg==</a>
+            <li>
+              <span class="kontak-baris">
+                <span class="ikon-kontak" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <rect x="2" y="6" width="28" height="20" rx="6" fill="#ff0000" />
+                    <polygon points="13.5,11.5 21,16 13.5,20.5" fill="#ffffff" />
+                  </svg>
+                </span>
+                <span>@rtcq_bandung</span>
+              </span>
+            </li>
+            <li>
+              <span class="kontak-baris">
+                <span class="ikon-kontak" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <defs>
+                      <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#f58529" />
+                        <stop offset="50%" stop-color="#dd2a7b" />
+                        <stop offset="100%" stop-color="#8134af" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="3" y="3" width="26" height="26" rx="7" fill="url(#igGrad)" />
+                    <rect x="8" y="8" width="16" height="16" rx="4.5" fill="none" stroke="#ffffff" stroke-width="2.2" />
+                    <circle cx="16" cy="16" r="3.8" fill="none" stroke="#ffffff" stroke-width="2.2" />
+                    <circle cx="21.2" cy="10.8" r="1.3" fill="#ffffff" />
+                  </svg>
+                </span>
+                <span>@rtcq_bandung.official</span>
+              </span>
             </li>
           </ul>
         </div>
