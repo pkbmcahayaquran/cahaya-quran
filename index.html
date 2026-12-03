@@ -231,6 +231,27 @@
     }
 
     /* PPDB */
+    .flyer-ppdb {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .flyer-img {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      display: inline-block;
+      object-fit: contain;
+    }
+
+    .flyer-info {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
     .ppdb-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -376,7 +397,6 @@
       <p>
         "Tempat bertumbuh generasi Qurani Hafal, Paham, Amalkan" adalah lembaga pendidikan dengan jenjang PKBM yang mempunyai program Tahfizh Quran (Khusus Akhwat)
         Boarding dan Fullday,dengan target hafalan 30 Juz mutqin, program bimbingan Psikolog Remaja, dan menitik beratkan pada pengajaran Tahfizhul Quran, Tauhid dan Adab.
-        
       </p>
       <a href="#ppdb" class="btn btn-primary">Daftar PPDB Sekarang</a>
     </div>
@@ -456,20 +476,23 @@
         Isi data calon santri di bawah ini untuk membuat ringkasan pendaftaran yang mudah disalin dan kirim datanya ke Nomor WhatsApp : +6285195904158 atau dicetak.
       </p>
 
+      <div class="kartu flyer-ppdb">
+        <img
+          id="gambarFlyer"
+          src="flayer.rtcq"
+          alt="Flyer PPDB Rumah Tahfizh Cahaya Quran"
+          class="flyer-img"
+        />
+        <p id="infoFlyer" class="flyer-info">
+          Pastikan file <strong>flayer.rtcq</strong> (atau <strong>flayer.rtcq.jpg</strong> / <strong>flayer.rtcq.png</strong>) sudah diunggah ke repository GitHub yang sama dengan <code>index.html</code>.
+        </p>
+      </div>
+
       <div class="ppdb-grid">
         <form id="formPpdb" class="kartu">
           <div class="form-group">
             <label for="namaSantri">Nama Lengkap Calon Santri</label>
             <input type="text" id="namaSantri" placeholder="Contoh: Ahmad Fauzan" required />
-          </div>
-
-          <div class="form-group">
-            <label for="jenjangProgram">Pilihan Kelas / Program</label>
-            <select id="jenjangProgram">
-              <option value="Tahfizh Anak (SD/MI)">Tahfizh Anak (SD/MI)</option>
-              <option value="Tahfizh Remaja (SMP/SMA)">Tahfizh Remaja (SMP/SMA)</option>
-              <option value="Tahsin &amp; Hafalan Dewasa">Tahsin &amp; Hafalan Dewasa</option>
-            </select>
           </div>
 
           <div class="form-group">
@@ -510,6 +533,26 @@
   </footer>
 
   <script>
+    // Dukungan gambar flyer flayer.rtcq (termasuk jika berakhiran .jpg / .png / .webp)
+    const gambarFlyer = document.getElementById('gambarFlyer');
+    const infoFlyer = document.getElementById('infoFlyer');
+    const kandidatFlyer = ['flayer.rtcq', 'flayer.rtcq.jpg', 'flayer.rtcq.jpeg', 'flayer.rtcq.png', 'flayer.rtcq.webp'];
+    let indeksFlyer = 0;
+
+    gambarFlyer.addEventListener('load', () => {
+      infoFlyer.style.display = 'none';
+    });
+
+    gambarFlyer.addEventListener('error', () => {
+      indeksFlyer += 1;
+      if (indeksFlyer < kandidatFlyer.length) {
+        gambarFlyer.src = kandidatFlyer[indeksFlyer];
+      } else {
+        gambarFlyer.style.display = 'none';
+        infoFlyer.style.display = 'block';
+      }
+    });
+
     // Filter Kegiatan
     const tombolFilter = document.querySelectorAll('.filter-bar [data-filter]');
     const kartuKegiatan = document.querySelectorAll('.item-kegiatan');
@@ -536,7 +579,6 @@
 
     function susunRingkasan() {
       const nama = document.getElementById('namaSantri').value.trim() || '-';
-      const program = document.getElementById('jenjangProgram').value;
       const wali = document.getElementById('namaWali').value.trim() || '-';
       const wa = document.getElementById('noWa').value.trim() || '-';
       const catatan = document.getElementById('catatanSantri').value.trim() || '-';
@@ -544,7 +586,6 @@
       return [
         'PENDAFTARAN PPDB - RUMAH TAHFIZH CAHAYA QURAN',
         'Nama Calon Santri : ' + nama,
-        'Program / Kelas   : ' + program,
         'Nama Wali         : ' + wali,
         'No. WhatsApp      : ' + wa,
         'Catatan / Hafalan : ' + catatan
