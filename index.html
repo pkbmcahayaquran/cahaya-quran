@@ -579,7 +579,14 @@
     }
 
     .kartu-donasi {
-      border-top-color: var(--hijau-utama);
+      background-color: #fffbeb;
+      border-color: rgba(245, 158, 11, 0.45);
+      border-top-color: var(--emas-aksen);
+      font-size: 0.9rem;
+    }
+
+    .kartu-donasi h3 {
+      font-size: 1rem;
     }
 
     .daftar-kontak {
@@ -627,22 +634,34 @@
     .donasi-list {
       list-style: none;
       display: grid;
-      gap: 10px;
+      gap: 9px;
       margin-top: 10px;
       color: var(--teks-utama);
+      font-size: 0.88rem;
     }
 
     .donasi-list li {
       text-align: justify;
     }
 
+    .donasi-list a {
+      color: var(--hijau-sekunder);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .donasi-list a:hover {
+      text-decoration: underline;
+    }
+
     .donasi-rek {
       display: inline-block;
       margin-top: 4px;
-      padding: 7px 14px;
-      background-color: var(--emas-muda);
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 6px 12px;
+      background-color: var(--putih);
+      border: 1px solid rgba(180, 83, 9, 0.35);
       border-radius: 6px;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--emas-gelap);
       letter-spacing: 0.03em;
@@ -1007,7 +1026,7 @@
           </ul>
         </div>
 
-        <div class="kartu">
+        <div class="kartu kartu-donasi">
           <h3>Donasi Dakwah</h3>
           <ul class="donasi-list">
             <li><strong>Bank Syariah Indonesia (BSI)</strong></li>
