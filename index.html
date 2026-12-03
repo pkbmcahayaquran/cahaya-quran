@@ -311,6 +311,24 @@
       min-height: 20px;
     }
 
+    /* Kontak */
+    .daftar-kontak {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      color: #1f2937;
+    }
+
+    .daftar-kontak a {
+      color: #059669;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .daftar-kontak a:hover {
+      text-decoration: underline;
+    }
+
     footer {
       background-color: #ffffff;
       padding: 24px 0;
@@ -339,11 +357,11 @@
       }
 
       .nav-menu {
-        gap: 12px;
+        gap: 10px;
       }
 
       .nav-menu a {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
       }
 
       .hero h1 {
@@ -357,6 +375,7 @@
       .hero,
       #profil,
       #kegiatan,
+      #kontak,
       #ppdb .judul-bagian,
       #ppdb .subjudul-bagian,
       #formPpdb,
@@ -417,13 +436,14 @@
         <li><a href="#profil">Profil</a></li>
         <li><a href="#kegiatan">Kegiatan</a></li>
         <li><a href="#ppdb">PPDB</a></li>
+        <li><a href="#kontak">Kontak</a></li>
       </ul>
     </nav>
   </header>
 
   <section id="beranda" class="hero">
     <div class="container">
-      <h1>Rumah Tahfizh Cahaya Quran (RTCQ)</h1>
+      <h1>Rumah Tahfizh Cahaya Quran (rtcq)</h1>
       <p>
         "Tempat bertumbuh generasi Qurani Hafal, Paham, Amalkan" adalah lembaga pendidikan dengan jenjang PKBM yang mempunyai program Tahfizh Quran (Khusus Akhwat)
         Boarding dan Fullday, dengan target hafalan 30 Juz mutqin, program bimbingan Psikolog Remaja, dan menitik beratkan pada pengajaran Tahfizhul Quran, Tauhid dan Adab.
@@ -551,6 +571,26 @@
           <h3>Data Calon Peserta Didik Baru</h3>
           <div id="ringkasanPpdb" class="ringkasan-box">Isi formulir di samping untuk memperbarui data calon peserta didik baru secara otomatis.</div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak" class="bagian">
+    <div class="container">
+      <h2 class="judul-bagian">Kontak</h2>
+      <p class="subjudul-bagian">Hubungi kami di.</p>
+
+      <div class="kartu">
+        <ul class="daftar-kontak">
+          <li>
+            <strong>Nomor Admin :</strong>
+            <a href="https://wa.me/6285195904158" target="_blank" rel="noopener noreferrer">+6285195904158</a>
+          </li>
+          <li>
+            <strong>Alamat RTCQ :</strong>
+            Jl. Abu Bakar Ash Siddiq Blok A1. No 58 Kelurahan Rancanumpang Kecamatan Gedebage Kota Bandung 40294.
+          </li>
+        </ul>
       </div>
     </div>
   </section>
