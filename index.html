@@ -426,9 +426,20 @@
       min-height: 20px;
     }
 
-    /* Kontak */
+    /* Kontak, Media Sosial & Donasi */
+    .kontak-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
     .kartu-kontak {
       border-left-color: var(--emas-halus);
+    }
+
+    .kartu-donasi {
+      border-left-color: var(--hijau-utama);
     }
 
     .daftar-kontak {
@@ -452,10 +463,43 @@
       color: var(--hijau-sekunder);
       font-weight: 600;
       text-decoration: none;
+      word-break: break-word;
     }
 
     .daftar-kontak a:hover {
       text-decoration: underline;
+    }
+
+    .medsos-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .medsos-handle {
+      font-size: 0.92rem;
+      color: var(--teks-utama);
+      font-weight: 600;
+    }
+
+    .donasi-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+      color: var(--teks-utama);
+    }
+
+    .donasi-rek {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 6px 12px;
+      background-color: var(--hijau-muda);
+      border: 1px solid rgba(4, 120, 87, 0.25);
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--hijau-utama);
+      letter-spacing: 0.02em;
     }
 
     footer {
@@ -586,7 +630,7 @@
   <section id="beranda" class="hero">
     <div class="container">
       <span class="hero-tag">PKBM • Khusus Akhwat • Boarding &amp; Fullday</span>
-      <h1>Rumah Tahfizh Cahaya Quran (RTCQ)</h1>
+      <h1>Rumah Tahfizh Cahaya Quran ()</h1>
       <p>
         "Tempat bertumbuh generasi Qurani Hafal, Paham, Amalkan" adalah lembaga pendidikan dengan jenjang PKBM yang mempunyai program Tahfizh Quran (Khusus Akhwat)
         Boarding dan Fullday, dengan target hafalan 30 Juz mutqin, program bimbingan Psikolog Remaja, dan menitik beratkan pada pengajaran Tahfizhul Quran, Tauhid dan Adab.
@@ -672,12 +716,12 @@
       <div id="areaFlyer" class="kartu flyer-ppdb">
         <img
           id="gambarFlyer"
-          src="flayer.rtcq"
+          src="flayer."
           alt="Flyer PPDB Rumah Tahfizh Cahaya Quran"
           class="flyer-img"
         />
         <p id="infoFlyer" class="flyer-info">
-          Pastikan file <strong>flayer.rtcq</strong> (atau <strong>flayer.rtcq.jpg</strong> / <strong>flayer.rtcq.png</strong>) sudah diunggah ke repository GitHub yang sama dengan <code>index.html</code>.
+          Pastikan file <strong>flayer.</strong> (atau <strong>flayer..jpg</strong> / <strong>flayer..png</strong>) sudah diunggah ke repository GitHub yang sama dengan <code>index.html</code>.
         </p>
       </div>
 
@@ -723,17 +767,42 @@
       <h2 class="judul-bagian">Kontak</h2>
       <p class="subjudul-bagian">Hubungi kami di.</p>
 
-      <div class="kartu kartu-kontak">
-        <ul class="daftar-kontak">
-          <li>
-            <strong>Nomor Admin :</strong>
-            <a href="https://wa.me/6285195904158" target="_blank" rel="noopener noreferrer">+6285195904158</a>
-          </li>
-          <li>
-            <strong>Alamat RTCQ :</strong>
-            Jl. Abu Bakar Ash Siddiq Blok A1. No 58 Kelurahan Rancanumpang Kecamatan Gedebage Kota Bandung 40294.
-          </li>
-        </ul>
+      <div class="kontak-grid">
+        <div class="kartu kartu-kontak">
+          <h3>Informasi &amp; Follow Media Sosial Kami</h3>
+          <ul class="daftar-kontak">
+            <li>
+              <strong>Nomor Admin :</strong>
+              <a href="https://wa.me/6285195904158" target="_blank" rel="noopener noreferrer">+6285195904158</a>
+            </li>
+            <li>
+              <strong>Alamat  :</strong>
+              Jl. Abu Bakar Ash Siddiq Blok A1. No 58 Kelurahan Rancanumpang Kecamatan Gedebage Kota Bandung 40294.
+            </li>
+            <li class="medsos-item">
+              <span class="medsos-handle"><strong>YouTube :</strong> @_bandung</span>
+              <a href="https://www.youtube.com/@_bandung" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@_bandung</a>
+            </li>
+            <li class="medsos-item">
+              <span class="medsos-handle"><strong>Instagram :</strong> @_bandung.official</span>
+              <a href="https://www.instagram.com/_bandung.official?dmpr=MTBkZjNwNHE2OTg5bg==" target="_blank" rel="noopener noreferrer">https://www.instagram.com/_bandung.official?dmpr=MTBkZjNwNHE2OTg5bg==</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="kartu kartu-donasi">
+          <span class="badge">Dukungan Dakwah</span>
+          <h3>Donasi Dakwah</h3>
+          <ul class="donasi-list">
+            <li><strong>Bank Syariah Indonesia (BSI)</strong></li>
+            <li>
+              <strong>No. Rek :</strong>
+              <div class="donasi-rek">7700955006</div>
+            </li>
+            <li><strong>a.n.</strong> Yys Abin Abdullah Ibn Abbas</li>
+            <li><em>(Konfirmasi Nomor admin: <a href="https://wa.me/6285195904158" target="_blank" rel="noopener noreferrer">+6285195904158</a>)</em></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -745,11 +814,11 @@
   </footer>
 
   <script>
-    // Dukungan gambar flyer flayer.rtcq (termasuk jika berakhiran .jpg / .png / .webp)
+    // Dukungan gambar flyer flayer. (termasuk jika berakhiran .jpg / .png / .webp)
     const gambarFlyer = document.getElementById('gambarFlyer');
     const infoFlyer = document.getElementById('infoFlyer');
     const areaFlyer = document.getElementById('areaFlyer');
-    const kandidatFlyer = ['flayer.rtcq', 'flayer.rtcq.jpg', 'flayer.rtcq.jpeg', 'flayer.rtcq.png', 'flayer.rtcq.webp'];
+    const kandidatFlyer = ['flayer.', 'flayer..jpg', 'flayer..jpeg', 'flayer..png', 'flayer..webp'];
     let indeksFlyer = 0;
 
     gambarFlyer.addEventListener('load', () => {
