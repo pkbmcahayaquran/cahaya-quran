@@ -1,2 +1,2 @@
-# cahaya-quran
+# rtcq
 “Tempat bertumbuh generasi Qurani, Hafal, Faham, Amalkan !”
