@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rumah Tahfizh Cahaya Quran</title>
   <style>
+    :root {
+      --hijau-utama: #065f46;
+      --hijau-sekunder: #047857;
+      --hijau-muda: #ecfdf5;
+      --hijau-badge: #d1fae5;
+      --emas-halus: #d97706;
+      --teks-utama: #1f2937;
+      --teks-redup: #4b5563;
+      --latar-halaman: #f8faf9;
+      --putih: #ffffff;
+      --garis: #e2e8e5;
+      --bayangan-halus: 0 4px 16px rgba(6, 95, 70, 0.05);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -17,9 +31,9 @@
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      color: #1f2937;
-      background-color: #f9fafb;
-      line-height: 1.6;
+      color: var(--teks-utama);
+      background-color: var(--latar-halaman);
+      line-height: 1.65;
     }
 
     /* Header & Navigasi */
@@ -27,8 +41,10 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: #ffffff;
-      border-bottom: 1px solid #e5e7eb;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--garis);
+      box-shadow: 0 2px 10px rgba(6, 95, 70, 0.04);
     }
 
     .nav-container {
@@ -66,12 +82,12 @@
     .brand-name {
       font-size: 1.05rem;
       font-weight: 700;
-      color: #065f46;
+      color: var(--hijau-utama);
     }
 
     .brand-tagline {
       font-size: 0.78rem;
-      color: #4b5563;
+      color: var(--teks-redup);
     }
 
     .nav-menu {
@@ -82,14 +98,32 @@
     }
 
     .nav-menu a {
+      position: relative;
       text-decoration: none;
       color: #374151;
       font-size: 0.95rem;
       font-weight: 600;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--emas-halus);
+      transition: width 0.2s ease;
     }
 
     .nav-menu a:hover {
-      color: #059669;
+      color: var(--hijau-utama);
+    }
+
+    .nav-menu a:hover::after {
+      width: 100%;
     }
 
     /* Layout Utama */
@@ -99,21 +133,59 @@
       padding: 0 20px;
     }
 
+    /* Hero dengan Ornamen Pola Geometris Lembut */
     .hero {
-      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
-      color: #ffffff;
-      padding: 52px 0;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 92% 18%, rgba(245, 158, 11, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 12% 85%, rgba(167, 243, 208, 0.12) 0%, transparent 42%),
+        linear-gradient(135deg, #064e3b 0%, var(--hijau-utama) 55%, var(--hijau-sekunder) 100%);
+      color: var(--putih);
+      padding: 58px 0;
+      border-bottom: 3px solid rgba(217, 119, 6, 0.45);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image:
+        repeating-linear-gradient(45deg, #ffffff 0, #ffffff 1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(-45deg, #ffffff 0, #ffffff 1px, transparent 1px, transparent 28px);
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
       font-size: 2rem;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
     }
 
     .hero p {
-      max-width: 680px;
-      color: #ecfdf5;
-      margin-bottom: 22px;
+      max-width: 720px;
+      color: var(--hijau-muda);
+      margin-bottom: 24px;
     }
 
     .btn {
@@ -125,56 +197,75 @@
       text-decoration: none;
       border: none;
       cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .btn-primary {
-      background-color: #ffffff;
-      color: #065f46;
+      background-color: var(--putih);
+      color: var(--hijau-utama);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
     .btn-primary:hover {
-      background-color: #ecfdf5;
+      background-color: var(--hijau-muda);
+      transform: translateY(-1px);
     }
 
     .btn-wa {
-      background-color: #16a34a;
-      color: #ffffff;
+      background-color: #15803d;
+      color: var(--putih);
     }
 
     .btn-wa:hover {
-      background-color: #15803d;
+      background-color: #166534;
     }
 
     .btn-outline {
-      background-color: #ffffff;
+      background-color: var(--putih);
       color: #374151;
       border: 1px solid #d1d5db;
     }
 
     .btn-outline:hover {
       background-color: #f3f4f6;
+      border-color: #9ca3af;
     }
 
     .btn-outline.active {
-      background-color: #065f46;
-      color: #ffffff;
-      border-color: #065f46;
+      background-color: var(--hijau-utama);
+      color: var(--putih);
+      border-color: var(--hijau-utama);
     }
 
     section.bagian {
-      padding: 52px 0;
-      border-bottom: 1px solid #e5e7eb;
+      padding: 54px 0;
+      border-bottom: 1px solid var(--garis);
     }
 
     .judul-bagian {
+      position: relative;
+      display: inline-block;
       font-size: 1.5rem;
-      color: #065f46;
-      margin-bottom: 8px;
+      color: var(--hijau-utama);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+    }
+
+    .judul-bagian::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 46px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--emas-halus), #f59e0b);
     }
 
     .subjudul-bagian {
-      color: #4b5563;
+      color: var(--teks-redup);
       margin-bottom: 24px;
+      max-width: 780px;
     }
 
     /* Profil */
@@ -185,10 +276,17 @@
     }
 
     .kartu {
-      background-color: #ffffff;
-      border: 1px solid #e5e7eb;
+      background-color: var(--putih);
+      border: 1px solid var(--garis);
+      border-left: 4px solid var(--hijau-sekunder);
       border-radius: 10px;
-      padding: 20px;
+      padding: 22px;
+      box-shadow: var(--bayangan-halus);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .kartu:hover {
+      box-shadow: 0 8px 22px rgba(6, 95, 70, 0.08);
     }
 
     .kartu h3 {
@@ -202,12 +300,16 @@
       color: #374151;
     }
 
+    .kartu li + li {
+      margin-top: 6px;
+    }
+
     /* Kegiatan */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .grid-3 {
@@ -218,24 +320,28 @@
 
     .badge {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background-color: #d1fae5;
-      color: #065f46;
+      background-color: var(--hijau-badge);
+      color: var(--hijau-utama);
+      border: 1px solid rgba(4, 120, 87, 0.18);
       margin-bottom: 10px;
     }
 
     .jadwal-kegiatan {
-      margin-top: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--garis);
       font-size: 0.88rem;
-      color: #047857;
+      color: var(--hijau-sekunder);
       font-weight: 600;
     }
 
     /* PPDB */
     .flyer-ppdb {
+      border-left-color: var(--emas-halus);
       margin-bottom: 24px;
       text-align: center;
     }
@@ -245,7 +351,7 @@
       max-width: 780px;
       height: auto;
       border-radius: 10px;
-      border: 1px solid #e5e7eb;
+      border: 1px solid var(--garis);
       display: inline-block;
       object-fit: contain;
     }
@@ -283,6 +389,15 @@
       border-radius: 8px;
       font-size: 0.95rem;
       font-family: inherit;
+      background-color: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--hijau-sekunder);
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
     }
 
     .aksi-ppdb {
@@ -293,8 +408,8 @@
     }
 
     .ringkasan-box {
-      background-color: #f3f4f6;
-      border: 1px solid #d1d5db;
+      background-color: #f4f7f5;
+      border: 1px solid #d1dbd6;
       border-radius: 8px;
       padding: 14px;
       white-space: pre-line;
@@ -306,21 +421,35 @@
     .pesan-status {
       margin-top: 10px;
       font-size: 0.88rem;
-      color: #065f46;
+      color: var(--hijau-utama);
       font-weight: 600;
       min-height: 20px;
     }
 
     /* Kontak */
+    .kartu-kontak {
+      border-left-color: var(--emas-halus);
+    }
+
     .daftar-kontak {
       list-style: none;
       display: grid;
-      gap: 12px;
-      color: #1f2937;
+      gap: 14px;
+      color: var(--teks-utama);
+    }
+
+    .daftar-kontak li {
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .daftar-kontak li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
     }
 
     .daftar-kontak a {
-      color: #059669;
+      color: var(--hijau-sekunder);
       font-weight: 600;
       text-decoration: none;
     }
@@ -330,11 +459,12 @@
     }
 
     footer {
-      background-color: #ffffff;
+      background-color: var(--putih);
       padding: 24px 0;
       text-align: center;
       font-size: 0.88rem;
-      color: #4b5563;
+      color: var(--teks-redup);
+      border-top: 2px solid rgba(6, 95, 70, 0.12);
     }
 
     @media (max-width: 640px) {
@@ -364,6 +494,10 @@
         font-size: 0.82rem;
       }
 
+      .hero {
+        padding: 44px 0;
+      }
+
       .hero h1 {
         font-size: 1.55rem;
       }
@@ -373,6 +507,7 @@
     @media print {
       .site-header,
       .hero,
+      .hero-tag,
       #profil,
       #kegiatan,
       #kontak,
@@ -382,6 +517,11 @@
       .flyer-info,
       footer,
       .no-print {
+        display: none !important;
+      }
+
+      .judul-bagian::after,
+      .hero::before {
         display: none !important;
       }
 
@@ -405,6 +545,8 @@
 
       .kartu {
         border: 1px solid #d1d5db !important;
+        border-left-width: 4px !important;
+        box-shadow: none !important;
         margin-bottom: 16px !important;
         page-break-inside: avoid;
       }
@@ -443,6 +585,7 @@
 
   <section id="beranda" class="hero">
     <div class="container">
+      <span class="hero-tag">PKBM • Khusus Akhwat • Boarding &amp; Fullday</span>
       <h1>Rumah Tahfizh Cahaya Quran (RTCQ)</h1>
       <p>
         "Tempat bertumbuh generasi Qurani Hafal, Paham, Amalkan" adalah lembaga pendidikan dengan jenjang PKBM yang mempunyai program Tahfizh Quran (Khusus Akhwat)
@@ -456,7 +599,7 @@
     <div class="container">
       <h2 class="judul-bagian">Profil Lembaga</h2>
       <p class="subjudul-bagian">
-        Rumah Tahfizh Cahaya Quran Alhamdulillah menitik beratkan kepada tahfizh Al Quran dengan tenaga pengajar utama adalah murid dari Syaikhah Ahlan Al Yamaniyah dan Syaikhah Su'ad Naji Al-Quh,
+        Rumah Tahfizh Cahaya Quran Alhamdulillah menitik beratkan kepada tahfizh Al-Quran dengan tenaga pengajar utama adalah murid dari Syaikhah Ahlan Al Yamaniyah dan Syaikhah Su'ad Naji Al-Quh,
         serta lulusan dari lembaga pendidikan tinggi dalam dan luar negri.
       </p>
 
@@ -464,7 +607,7 @@
         <div class="kartu">
           <h3>Visi</h3>
           <p>
-            Mewujudkan generasi Qurani yang berakhlak mulia, kuat hafalannya, dan mengamalkan nilai Al Quran dalam kehidupan sehari-hari.
+            Mewujudkan generasi Qurani yang berakhlak mulia, kuat hafalannya, dan mengamalkan nilai Al-Quran dalam kehidupan sehari-hari.
           </p>
         </div>
 
@@ -580,7 +723,7 @@
       <h2 class="judul-bagian">Kontak</h2>
       <p class="subjudul-bagian">Hubungi kami di.</p>
 
-      <div class="kartu">
+      <div class="kartu kartu-kontak">
         <ul class="daftar-kontak">
           <li>
             <strong>Nomor Admin :</strong>
