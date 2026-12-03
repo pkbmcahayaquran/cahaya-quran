@@ -136,15 +136,6 @@
       background-color: #ecfdf5;
     }
 
-    .btn-green {
-      background-color: #059669;
-      color: #ffffff;
-    }
-
-    .btn-green:hover {
-      background-color: #047857;
-    }
-
     .btn-wa {
       background-color: #16a34a;
       color: #ffffff;
@@ -285,7 +276,6 @@
     }
 
     .form-group input,
-    .form-group select,
     .form-group textarea {
       width: 100%;
       padding: 10px 12px;
@@ -513,7 +503,7 @@
     <div class="container">
       <h2 class="judul-bagian">Penerimaan Peserta Didik Baru (PPDB)</h2>
       <p class="subjudul-bagian">
-        Isi data calon santri di bawah ini untuk membuat ringkasan pendaftaran lalu kirim langsung ke WhatsApp Admin (+6285195904158) atau cetak bukti pendaftaran.
+        Isi data calon santri di bawah ini, lalu klik <strong>Salin &amp; Kirim ke WA Admin</strong> (+6285195904158) atau cetak data beserta flyer.
       </p>
 
       <div id="areaFlyer" class="kartu flyer-ppdb">
@@ -551,7 +541,6 @@
           </div>
 
           <div class="aksi-ppdb no-print">
-            <button type="submit" class="btn btn-green">Buat Ringkasan</button>
             <button type="button" id="btnSalinWa" class="btn btn-wa">Salin &amp; Kirim ke WA Admin</button>
             <button type="button" id="btnCetak" class="btn btn-outline">Cetak Data &amp; Flyer</button>
           </div>
@@ -560,7 +549,7 @@
 
         <div id="areaDataCetak" class="kartu">
           <h3>Data Calon Peserta Didik Baru</h3>
-          <div id="ringkasanPpdb" class="ringkasan-box">Belum ada data yang dibuat. Silakan isi formulir di samping lalu klik "Buat Ringkasan".</div>
+          <div id="ringkasanPpdb" class="ringkasan-box">Isi formulir di samping untuk memperbarui data calon peserta didik baru secara otomatis.</div>
         </div>
       </div>
     </div>
@@ -612,19 +601,23 @@
       });
     });
 
-    // Ringkasan PPDB, Salin + Kirim WA Admin, dan Cetak Data + Flyer
+    // Data Calon Peserta Baru, Salin + Kirim WA Admin, dan Cetak Data + Flyer
     const NOMOR_WA_ADMIN = '6285195904158';
     const formPpdb = document.getElementById('formPpdb');
+    const inputNama = document.getElementById('namaSantri');
+    const inputWali = document.getElementById('namaWali');
+    const inputWa = document.getElementById('noWa');
+    const inputCatatan = document.getElementById('catatanSantri');
     const ringkasanBox = document.getElementById('ringkasanPpdb');
     const pesanStatus = document.getElementById('pesanStatus');
     const btnSalinWa = document.getElementById('btnSalinWa');
     const btnCetak = document.getElementById('btnCetak');
 
-    function susunRingkasan() {
-      const nama = document.getElementById('namaSantri').value.trim() || '-';
-      const wali = document.getElementById('namaWali').value.trim() || '-';
-      const wa = document.getElementById('noWa').value.trim() || '-';
-      const catatan = document.getElementById('catatanSantri').value.trim() || '-';
+    function susunDataPeserta() {
+      const nama = inputNama.value.trim() || '-';
+      const wali = inputWali.value.trim() || '-';
+      const wa = inputWa.value.trim() || '-';
+      const catatan = inputCatatan.value.trim() || '-';
 
       return [
         'Assalamu\'alaikum Admin Rumah Tahfizh Cahaya Quran,',
@@ -634,4 +627,53 @@
         'Nama Wali         : ' + wali,
         'No. WhatsApp      : ' + wa,
         'Catatan / Hafalan : ' + catatan
-      ].
+      ].join('\n');
+    }
+
+    function perbaruiTampilanData() {
+      const adaIsi =
+        inputNama.value.trim() ||
+        inputWali.value.trim() ||
+        inputWa.value.trim() ||
+        inputCatatan.value.trim();
+
+      ringkasanBox.textContent = adaIsi
+        ? susunDataPeserta()
+        : 'Isi formulir di samping untuk memperbarui data calon peserta didik baru secara otomatis.';
+    }
+
+    [inputNama, inputWali, inputWa, inputCatatan].forEach((field) => {
+      field.addEventListener('input', perbaruiTampilanData);
+    });
+
+    btnSalinWa.addEventListener('click', () => {
+      const nama = inputNama.value.trim();
+      const wali = inputWali.value.trim();
+      const wa = inputWa.value.trim();
+
+      if (!nama || !wali || !wa) {
+        pesanStatus.textContent = 'Mohon isi Nama Calon Santri, Nama Wali, dan Nomor WhatsApp terlebih dahulu.';
+        formPpdb.reportValidity();
+        return;
+      }
+
+      const teks = susunDataPeserta();
+      ringkasanBox.textContent = teks;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).catch(() => {});
+      }
+
+      const urlWa = 'https://wa.me/' + NOMOR_WA_ADMIN + '?text=' + encodeURIComponent(teks);
+      pesanStatus.textContent = 'Teks disalin dan membuka WhatsApp Admin (+6285195904158)...';
+      window.open(urlWa, '_blank', 'noopener,noreferrer');
+    });
+
+    btnCetak.addEventListener('click', () => {
+      perbaruiTampilanData();
+      window.print();
+    });
+  </script>
+
+</body>
+</html>
