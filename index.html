@@ -657,6 +657,39 @@
       border-top: 3px solid var(--emas-aksen);
     }
 
+    /* Tombol WhatsApp Melayang di Pojok Bawah */
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: #25d366;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(4, 57, 39, 0.28);
+      border: 2px solid #ffffff;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wa-float:hover {
+      background-color: #1ebe5d;
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 12px 24px rgba(4, 57, 39, 0.35);
+    }
+
+    .wa-float svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+      display: block;
+    }
+
     @media (max-width: 820px) {
       .profil-layout {
         grid-template-columns: 1fr;
@@ -703,6 +736,18 @@
       .hero h1 {
         font-size: 1.55rem;
       }
+
+      .wa-float {
+        right: 16px;
+        bottom: 16px;
+        width: 52px;
+        height: 52px;
+      }
+
+      .wa-float svg {
+        width: 26px;
+        height: 26px;
+      }
     }
 
     /* Aturan Cetak: Hanya mencetak Flyer dan Data Calon Peserta Baru */
@@ -718,6 +763,7 @@
       #ppdb .subjudul-bagian,
       #formPpdb,
       .flyer-info,
+      .wa-float,
       footer,
       .no-print {
         display: none !important;
@@ -782,6 +828,7 @@
         />
         <span class="brand-text">
           <span class="brand-name">Rumah Tahfizh Cahaya Quran</span>
+          <span class="brand-tagline">Tempat bertumbuh generasi qurani, Hafal, Faham, Amalkan</span>
         </span>
       </a>
 
@@ -796,7 +843,7 @@
 
   <section id="beranda" class="hero">
     <div class="container">
-      <span class="hero-tag">PKBM • Khusus Akhwat • Boarding &amp; Fullday SCHOOL</span>
+      <span class="hero-tag">PKBM • Khusus Akhwat • Boarding &amp; Fullday</span>
       <h1>Rumah Tahfizh Cahaya Quran (RTCQ)</h1>
       <p>
         "Tempat bertumbuh generasi Qurani Hafal, Paham, Amalkan!"
@@ -811,7 +858,7 @@
     <div class="container">
       <div class="profil-layout">
         <div class="profil-info">
-          <h2 class="judul-bagian">Profil RTCQ</h2>
+          <h2 class="judul-bagian">Profil Lembaga</h2>
           <p class="subjudul-bagian">
             Rumah Tahfizh Cahaya Quran adalah lembaga pendidikan dengan jenjang PKBM yang mempunyai program Tahfizh Quran (Khusus Akhwat), Boarding dan Fullday 
             dengan target hafalan 30 Juz mutqin, dengan program bimbingan psikolog remaja, dan menitik beratkan pada pengajaran Tahfizhul Quran, Tauhid dan Adab.
@@ -842,7 +889,7 @@
 
   <section id="kegiatan" class="bagian">
     <div class="container">
-      <h2 class="judul-bagian">Kegiatan Rutin &amp; Program RTCQ</h2>
+      <h2 class="judul-bagian">Kegiatan Rutin &amp; Program</h2>
       <p class="subjudul-bagian">
         Pilih kategori untuk menyaring jadwal dan jenis kegiatan di Rumah Tahfizh Cahaya Quran.
       </p>
@@ -971,7 +1018,7 @@
               <div class="donasi-rek">7700955006</div>
             </li>
             <li><strong>a.n.</strong> Yys Abin Abdullah Ibn Abbas</li>
-            <li><em>(Konfirmasi Donasi Dakwan: <a href="https://wa.me/6285195904158" target="_blank" rel="noopener noreferrer">+6285195904158</a>)</em></li>
+            <li><em>(Konfirmasi Donasi Dakwah : <a href="https://wa.me/6285195904158" target="_blank" rel="noopener noreferrer">+6285195904158</a>)</em></li>
           </ul>
         </div>
       </div>
@@ -983,6 +1030,19 @@
       Rumah Tahfizh Cahaya Quran (RTCQ) @2026
     </div>
   </footer>
+
+  <a
+    href="https://wa.me/6285195904158?text=Assalamu%27alaikum%20Admin%20Rumah%20Tahfizh%20Cahaya%20Quran%2C%20saya%20ingin%20bertanya%20informasi."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Chat WhatsApp Admin (+6285195904158)"
+    title="Chat WhatsApp Admin (+6285195904158)"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.72A12.92 12.92 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.96 1.02 1.06-3.86-.27-.43A10.76 10.76 0 0 1 5.2 16C5.2 10.05 10.05 5.2 16 5.2S26.8 10.05 26.8 16 21.95 26.8 16 26.8zm5.92-8.06c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.6-1.92-1.79-2.24-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.12-1.14 2.73s1.17 3.17 1.33 3.39c.16.22 2.3 3.51 5.57 4.92.78.34 1.38.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38z" />
+    </svg>
+  </a>
 
   <script>
     // Dukungan gambar flyer flayer.rtcq (termasuk jika berakhiran .jpg / .png / .webp)
