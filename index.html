@@ -929,12 +929,22 @@
       letter-spacing: 0.03em;
     }
 
-    /* Footer Bercahaya Hangat */
+    /* Footer Gradasi Hitam Elegan */
     footer {
-      background: linear-gradient(180deg, #fdeca8 0%, #f7dc7a 100%);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.10) 0%, transparent 65%),
+        linear-gradient(180deg, #292524 0%, #1c1917 48%, #09090b 100%);
       padding: 36px 0 24px;
-      color: var(--teks-redup);
+      color: #d6d3d1;
       font-size: 0.84rem;
+    }
+
+    footer .brand-name {
+      color: #fde047;
+    }
+
+    footer .brand-logo-box {
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.25);
     }
 
     .footer-grid {
@@ -942,13 +952,13 @@
       grid-template-columns: minmax(240px, 1.4fr) repeat(3, minmax(140px, 1fr));
       gap: 24px;
       padding-bottom: 26px;
-      border-bottom: 1px solid var(--garis-kuat);
+      border-bottom: 1px solid rgba(250, 204, 21, 0.24);
       text-align: left;
     }
 
     .footer-desc {
       margin-top: 10px;
-      color: var(--teks-redup);
+      color: #d6d3d1;
       line-height: 1.5;
       max-width: 340px;
     }
@@ -963,9 +973,9 @@
     .footer-pill {
       font-size: 0.72rem;
       font-weight: 600;
-      color: var(--emas-pekat);
-      background-color: rgba(255, 255, 255, 0.90);
-      border: 1px solid var(--garis-kuat);
+      color: #fde047;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.35);
       padding: 3px 9px;
       border-radius: 6px;
     }
@@ -974,7 +984,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: var(--emas-pekat);
+      color: #fde047;
       margin-bottom: 10px;
     }
 
@@ -985,21 +995,21 @@
     }
 
     .footer-col a {
-      color: var(--teks-redup);
+      color: #e7e5e4;
       text-decoration: none;
       font-weight: 500;
       transition: color 0.2s ease;
     }
 
     .footer-col a:hover {
-      color: var(--emas-pekat);
+      color: #fde047;
       text-decoration: underline;
     }
 
     .footer-bottom {
       padding-top: 16px;
       text-align: center;
-      color: var(--emas-pekat);
+      color: #fde047;
       font-weight: 700;
       font-size: 0.82rem;
     }
@@ -1551,11 +1561,11 @@
     </div>
   </section>
 
-  <!-- TRANSISI GELOMBANG 4: Kontak & Donasi -> Footer -->
+  <!-- TRANSISI GELOMBANG 4: Kontak & Donasi -> Footer Gradasi Hitam -->
   <div class="wave-divider wave-bg-hijau" aria-hidden="true">
     <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
-      <path d="M0,20 C360,66 1080,-10 1440,34 L1440,70 L0,70 Z" fill="#fdeca8" />
-      <path d="M0,20 C360,66 1080,-10 1440,34" fill="none" stroke="rgba(202, 138, 4, 0.34)" stroke-width="2" />
+      <path d="M0,20 C360,66 1080,-10 1440,34 L1440,70 L0,70 Z" fill="#292524" />
+      <path d="M0,20 C360,66 1080,-10 1440,34" fill="none" stroke="rgba(250, 204, 21, 0.45)" stroke-width="2" />
     </svg>
   </div>
 
