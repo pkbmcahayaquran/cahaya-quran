@@ -139,9 +139,9 @@
       background: linear-gradient(90deg, #fef08a 0%, #fde047 50%, #fef08a 100%);
       border-bottom: 1px solid var(--garis-kuat);
       padding: 6px 18px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--emas-pekat);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .announcement-inner {
@@ -156,14 +156,24 @@
     }
 
     .announcement-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       background-color: var(--emas-pekat);
       color: #fef9c3;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+    }
+
+    .announcement-badge svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+      display: block;
+      flex-shrink: 0;
     }
 
     .announcement-link {
@@ -920,8 +930,8 @@
       padding-top: 16px;
       text-align: center;
       color: var(--emas-pekat);
-      font-weight: 600;
-      font-size: 0.8rem;
+      font-weight: 700;
+      font-size: 0.82rem;
     }
 
     /* Tombol WhatsApp Melayang Ringkas dengan Teks Hub Admin */
@@ -1141,7 +1151,12 @@
 
   <div class="top-announcement">
     <div class="announcement-inner">
-      <span class="announcement-badge">Info PSB</span>
+      <span class="announcement-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+        </svg>
+        <span>PSB</span>
+      </span>
       <span>Telah Dibuka.</span>
       <a href="#ppdb" class="announcement-link">Daftar Sekarang →</a>
     </div>
@@ -1457,9 +1472,8 @@
       </div>
 
       <div class="footer-bottom">
-        Rumah Tahfizh Cahaya Quran (RTCQ) | Tempat bertumbuh generasi Qurani Hafal, Paham, Amalkan!
+        @2026
       </div>
-      </div> @2026 </div>
     </div>
   </footer>
 
