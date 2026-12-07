@@ -13,7 +13,7 @@
       --bg-krem-emas: #fef3c7;
       --bg-krem-lembut: #fef9c3;
       --bg-hijau-lembut: #f2fbf5;
-      --bg-kartu: rgba(255, 255, 255, 0.90);
+      --bg-kartu: rgba(255, 255, 255, 0.92);
       --emas-utama: #eab308;
       --emas-terang: #facc15;
       --emas-gelap: #a16207;
@@ -54,7 +54,7 @@
       font-family: Candara, Calibri, "Segoe UI", Arial, sans-serif;
     }
 
-    /* Background Logo Bercahaya Halus di Seluruh Halaman */
+    /* Background Logo Sangat Redup & Ramah di Mata */
     body::before {
       content: "";
       position: fixed;
@@ -64,9 +64,9 @@
       background-image: url("lOGO rtcq (2).png");
       background-repeat: no-repeat;
       background-position: center 54%;
-      background-size: min(540px, 76vw);
-      opacity: 0.075;
-      filter: blur(0.4px) saturate(1.15) drop-shadow(0 0 28px rgba(250, 204, 21, 0.45));
+      background-size: min(460px, 68vw);
+      opacity: 0.028;
+      filter: blur(1.4px) grayscale(0.35) saturate(0.75);
     }
 
     .top-announcement,
@@ -184,7 +184,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(255, 253, 245, 0.94);
+      background-color: rgba(255, 253, 245, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--garis);
       box-shadow: 0 4px 18px rgba(202, 138, 4, 0.08);
@@ -479,7 +479,7 @@
     }
 
     .stat-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(254, 249, 231, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(254, 249, 231, 0.97) 100%);
       backdrop-filter: blur(8px);
       border: 1px solid var(--garis);
       border-top: 3px solid var(--emas-utama);
@@ -525,7 +525,7 @@
 
     section.bagian-utama {
       background-color: var(--bg-utama);
-      background-image: radial-gradient(circle at 88% 18%, rgba(253, 224, 71, 0.16) 0%, transparent 45%);
+      background-image: radial-gradient(circle at 88% 18%, rgba(253, 224, 71, 0.14) 0%, transparent 45%);
     }
 
     section.bagian-emas {
@@ -582,7 +582,7 @@
     }
 
     .kartu {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 253, 244, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 253, 244, 0.95) 100%);
       backdrop-filter: blur(8px);
       border: 1px solid var(--garis);
       border-top: 3px solid var(--emas-utama);
@@ -678,7 +678,7 @@
       border-top-color: var(--emas-utama);
       margin-bottom: 22px;
       text-align: center;
-      background: linear-gradient(180deg, rgba(254, 249, 195, 0.82) 0%, rgba(255, 255, 255, 0.95) 100%);
+      background: linear-gradient(180deg, rgba(254, 249, 195, 0.82) 0%, rgba(255, 255, 255, 0.96) 100%);
     }
 
     .flyer-img {
@@ -725,7 +725,7 @@
       border-radius: 8px;
       font-size: 0.9rem;
       color: var(--teks-utama);
-      background-color: rgba(255, 255, 255, 0.95);
+      background-color: rgba(255, 255, 255, 0.96);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -744,7 +744,7 @@
     }
 
     .ringkasan-box {
-      background-color: rgba(255, 253, 245, 0.95);
+      background-color: rgba(255, 253, 245, 0.96);
       border: 1px solid var(--garis-kuat);
       border-radius: 8px;
       padding: 13px;
@@ -772,7 +772,7 @@
     }
 
     .kartu-kontak {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 253, 244, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 253, 244, 0.94) 100%);
       border-color: rgba(22, 163, 74, 0.28);
       border-top-color: var(--aksen-hijau-terang);
       font-size: 0.88rem;
@@ -783,7 +783,7 @@
     }
 
     .kartu-donasi {
-      background: linear-gradient(180deg, rgba(254, 249, 195, 0.88) 0%, rgba(255, 255, 255, 0.95) 100%);
+      background: linear-gradient(180deg, rgba(254, 249, 195, 0.90) 0%, rgba(255, 255, 255, 0.96) 100%);
       border-color: var(--garis-kuat);
       border-top-color: var(--emas-utama);
       font-size: 0.88rem;
@@ -964,7 +964,7 @@
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--emas-pekat);
-      background-color: rgba(255, 255, 255, 0.88);
+      background-color: rgba(255, 255, 255, 0.90);
       border: 1px solid var(--garis-kuat);
       padding: 3px 9px;
       border-radius: 6px;
