@@ -10,9 +10,10 @@
   <style>
     :root {
       --bg-utama: #fffdf5;
-      --bg-hangat: #fef9e7;
-      --bg-kartu: rgba(255, 255, 255, 0.88);
-      --bg-kartu-emas: rgba(254, 249, 195, 0.86);
+      --bg-krem-emas: #fef3c7;
+      --bg-krem-lembut: #fef9c3;
+      --bg-hijau-lembut: #f2fbf5;
+      --bg-kartu: rgba(255, 255, 255, 0.90);
       --emas-utama: #eab308;
       --emas-terang: #facc15;
       --emas-gelap: #a16207;
@@ -42,10 +43,6 @@
       font-size: 0.96rem;
       color: var(--teks-utama);
       background-color: var(--bg-utama);
-      background-image:
-        radial-gradient(ellipse 80% 48% at 50% 0%, rgba(250, 204, 21, 0.28) 0%, rgba(254, 249, 231, 0.65) 55%, rgba(255, 253, 245, 0.96) 100%),
-        radial-gradient(circle at 85% 20%, rgba(253, 224, 71, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 15% 75%, rgba(254, 240, 138, 0.28) 0%, transparent 45%);
       line-height: 1.6;
       overflow-x: hidden;
     }
@@ -62,13 +59,13 @@
       content: "";
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: 2;
       pointer-events: none;
       background-image: url("lOGO rtcq (2).png");
       background-repeat: no-repeat;
       background-position: center 54%;
-      background-size: min(560px, 78vw);
-      opacity: 0.085;
+      background-size: min(540px, 76vw);
+      opacity: 0.075;
       filter: blur(0.4px) saturate(1.15) drop-shadow(0 0 28px rgba(250, 204, 21, 0.45));
     }
 
@@ -187,7 +184,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(255, 253, 245, 0.92);
+      background-color: rgba(255, 253, 245, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--garis);
       box-shadow: 0 4px 18px rgba(202, 138, 4, 0.08);
@@ -299,10 +296,10 @@
     /* Hero Bercahaya Keemasan dengan Transisi Gelombang Bawah */
     .hero {
       position: relative;
-      padding: 46px 0 88px;
+      padding: 46px 0 92px;
       text-align: center;
       background:
-        linear-gradient(135deg, rgba(113, 63, 18, 0.92) 0%, rgba(161, 98, 7, 0.88) 52%, rgba(21, 128, 61, 0.86) 100%),
+        linear-gradient(135deg, rgba(113, 63, 18, 0.94) 0%, rgba(161, 98, 7, 0.90) 52%, rgba(21, 128, 61, 0.88) 100%),
         radial-gradient(circle at 50% 20%, rgba(253, 224, 71, 0.35) 0%, transparent 65%);
       color: #ffffff;
     }
@@ -375,7 +372,7 @@
       right: 0;
       bottom: -1px;
       width: 100%;
-      height: 54px;
+      height: 58px;
       line-height: 0;
       pointer-events: none;
       z-index: 2;
@@ -385,6 +382,35 @@
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    /* Pemisah Gelombang Antar Bagian */
+    .wave-divider {
+      position: relative;
+      width: 100%;
+      height: 54px;
+      line-height: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wave-divider svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .wave-bg-utama {
+      background-color: var(--bg-utama);
+    }
+
+    .wave-bg-emas {
+      background: linear-gradient(180deg, #fef5d4 0%, #fdeca8 100%);
+    }
+
+    .wave-bg-hijau {
+      background: linear-gradient(180deg, #eefaf2 0%, #fef9e7 100%);
     }
 
     .btn {
@@ -425,7 +451,7 @@
     }
 
     .btn-outline {
-      background-color: rgba(255, 255, 255, 0.85);
+      background-color: rgba(255, 255, 255, 0.90);
       color: var(--teks-utama);
       border-color: var(--garis);
     }
@@ -492,14 +518,22 @@
       color: var(--teks-redup);
     }
 
-    /* Bagian Konten */
+    /* Bagian Konten dengan Alternasi Warna Seimbang */
     section.bagian {
-      padding: 50px 0;
-      border-bottom: 1px solid var(--garis);
+      padding: 44px 0 48px;
     }
 
-    section.bagian:nth-of-type(even) {
-      background-color: rgba(254, 249, 231, 0.52);
+    section.bagian-utama {
+      background-color: var(--bg-utama);
+      background-image: radial-gradient(circle at 88% 18%, rgba(253, 224, 71, 0.16) 0%, transparent 45%);
+    }
+
+    section.bagian-emas {
+      background: linear-gradient(180deg, #fef5d4 0%, #fdeca8 100%);
+    }
+
+    section.bagian-hijau {
+      background: linear-gradient(180deg, #eefaf2 0%, #fef9e7 100%);
     }
 
     .judul-bagian {
@@ -548,7 +582,7 @@
     }
 
     .kartu {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 252, 238, 0.90) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 253, 244, 0.94) 100%);
       backdrop-filter: blur(8px);
       border: 1px solid var(--garis);
       border-top: 3px solid var(--emas-utama);
@@ -644,7 +678,7 @@
       border-top-color: var(--emas-utama);
       margin-bottom: 22px;
       text-align: center;
-      background: linear-gradient(180deg, rgba(254, 249, 195, 0.78) 0%, rgba(255, 255, 255, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(254, 249, 195, 0.82) 0%, rgba(255, 255, 255, 0.95) 100%);
     }
 
     .flyer-img {
@@ -738,8 +772,8 @@
     }
 
     .kartu-kontak {
-      background: linear-gradient(180deg, rgba(254, 249, 195, 0.84) 0%, rgba(255, 255, 255, 0.92) 100%);
-      border-color: var(--garis-kuat);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 253, 244, 0.92) 100%);
+      border-color: rgba(22, 163, 74, 0.28);
       border-top-color: var(--aksen-hijau-terang);
       font-size: 0.88rem;
     }
@@ -749,7 +783,7 @@
     }
 
     .kartu-donasi {
-      background: linear-gradient(180deg, rgba(254, 249, 195, 0.84) 0%, rgba(255, 255, 255, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(254, 249, 195, 0.88) 0%, rgba(255, 255, 255, 0.95) 100%);
       border-color: var(--garis-kuat);
       border-top-color: var(--emas-utama);
       font-size: 0.88rem;
@@ -897,9 +931,8 @@
 
     /* Footer Bercahaya Hangat */
     footer {
-      background: linear-gradient(180deg, rgba(254, 249, 195, 0.72) 0%, #fef3c7 100%);
-      border-top: 1px solid var(--garis-kuat);
-      padding: 40px 0 24px;
+      background: linear-gradient(180deg, #fdeca8 0%, #f7dc7a 100%);
+      padding: 36px 0 24px;
       color: var(--teks-redup);
       font-size: 0.84rem;
     }
@@ -931,7 +964,7 @@
       font-size: 0.72rem;
       font-weight: 600;
       color: var(--emas-pekat);
-      background-color: rgba(255, 255, 255, 0.85);
+      background-color: rgba(255, 255, 255, 0.88);
       border: 1px solid var(--garis-kuat);
       padding: 3px 9px;
       border-radius: 6px;
@@ -1078,7 +1111,7 @@
       }
 
       .hero {
-        padding: 36px 0 76px;
+        padding: 36px 0 78px;
       }
 
       .hero h1 {
@@ -1087,6 +1120,10 @@
 
       .hero p {
         font-size: 0.9rem;
+      }
+
+      .wave-divider {
+        height: 38px;
       }
 
       .judul-bagian {
@@ -1123,6 +1160,7 @@
       .top-announcement,
       .site-header,
       .bunting-strip,
+      .wave-divider,
       .hero,
       .hero-tag,
       #profil,
@@ -1148,6 +1186,7 @@
       }
 
       section#ppdb {
+        background: #ffffff !important;
         border: none !important;
         padding: 0 !important;
       }
@@ -1272,7 +1311,8 @@
     </div>
   </section>
 
-  <section id="profil" class="bagian">
+  <!-- BAGIAN 1: PROFIL RTCQ -->
+  <section id="profil" class="bagian bagian-utama">
     <div class="container">
       <div class="profil-layout">
         <div class="profil-info">
@@ -1303,7 +1343,17 @@
     </div>
   </section>
 
-  <section id="kegiatan" class="bagian">
+  <!-- TRANSISI GELOMBANG 1: Profil -> Kegiatan -->
+  <div class="wave-divider wave-bg-utama" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path d="M0,18 C420,68 1020,-12 1440,38 L1440,70 L0,70 Z" fill="#fef5d4" opacity="0.55" />
+      <path d="M0,32 C380,-8 1060,68 1440,22 L1440,70 L0,70 Z" fill="#fef5d4" />
+      <path d="M0,32 C380,-8 1060,68 1440,22" fill="none" stroke="rgba(202, 138, 4, 0.30)" stroke-width="2" />
+    </svg>
+  </div>
+
+  <!-- BAGIAN 2: KEGIATAN RUTIN & PROGRAM -->
+  <section id="kegiatan" class="bagian bagian-emas">
     <div class="container">
       <h2 class="judul-bagian">Kegiatan Rutin &amp; Program</h2>
       <p class="subjudul-bagian">
@@ -1342,7 +1392,17 @@
     </div>
   </section>
 
-  <section id="ppdb" class="bagian">
+  <!-- TRANSISI GELOMBANG 2: Kegiatan -> PSB -->
+  <div class="wave-divider wave-bg-emas" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path d="M0,36 C460,-10 980,68 1440,18 L1440,70 L0,70 Z" fill="#fffdf5" opacity="0.65" />
+      <path d="M0,22 C360,68 1080,-12 1440,34 L1440,70 L0,70 Z" fill="#fffdf5" />
+      <path d="M0,22 C360,68 1080,-12 1440,34" fill="none" stroke="rgba(202, 138, 4, 0.30)" stroke-width="2" />
+    </svg>
+  </div>
+
+  <!-- BAGIAN 3: PENERIMAAN SANTRI BARU (PSB) -->
+  <section id="ppdb" class="bagian bagian-utama">
     <div class="container">
       <h2 class="judul-bagian">Penerimaan Santri Baru (PSB)</h2>
       <p class="subjudul-bagian">
@@ -1398,7 +1458,17 @@
     </div>
   </section>
 
-  <section id="kontak" class="bagian">
+  <!-- TRANSISI GELOMBANG 3: PSB -> Kontak & Donasi -->
+  <div class="wave-divider wave-bg-utama" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path d="M0,18 C400,66 1040,-10 1440,36 L1440,70 L0,70 Z" fill="#eefaf2" opacity="0.65" />
+      <path d="M0,34 C380,-8 1060,66 1440,20 L1440,70 L0,70 Z" fill="#eefaf2" />
+      <path d="M0,34 C380,-8 1060,66 1440,20" fill="none" stroke="rgba(21, 128, 61, 0.25)" stroke-width="2" />
+    </svg>
+  </div>
+
+  <!-- BAGIAN 4: KONTAK & DONASI -->
+  <section id="kontak" class="bagian bagian-hijau">
     <div class="container">
       <h2 class="judul-bagian">Kontak</h2>
       <div class="kontak-grid">
@@ -1480,6 +1550,14 @@
       </div>
     </div>
   </section>
+
+  <!-- TRANSISI GELOMBANG 4: Kontak & Donasi -> Footer -->
+  <div class="wave-divider wave-bg-hijau" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path d="M0,20 C360,66 1080,-10 1440,34 L1440,70 L0,70 Z" fill="#fdeca8" />
+      <path d="M0,20 C360,66 1080,-10 1440,34" fill="none" stroke="rgba(202, 138, 4, 0.34)" stroke-width="2" />
+    </svg>
+  </div>
 
   <footer>
     <div class="container">
