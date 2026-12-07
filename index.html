@@ -6,21 +6,22 @@
   <title>Rumah Tahfizh Cahaya Quran (RTCQ)</title>
   <style>
     :root {
-      --bg-utama: #050d0a;
-      --bg-permukaan: #0b1914;
-      --bg-kartu: rgba(14, 31, 25, 0.78);
-      --bg-kartu-kuning: rgba(46, 34, 8, 0.72);
-      --hijau-terang: #10b981;
-      --hijau-cerah: #34d399;
-      --hijau-gelap: #043927;
-      --emas: #f59e0b;
-      --emas-cerah: #fbbf24;
-      --emas-teks: #fde68a;
-      --teks-utama: #f3f7f5;
-      --teks-redup: #9fb3aa;
-      --garis: rgba(167, 243, 208, 0.14);
-      --garis-emas: rgba(251, 191, 36, 0.35);
-      --bayangan: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --bg-utama: #09090b;
+      --bg-permukaan: #111114;
+      --bg-kartu: rgba(20, 20, 24, 0.88);
+      --bg-kartu-kuning: rgba(48, 38, 6, 0.72);
+      --kuning-utama: #facc15;
+      --kuning-terang: #fde047;
+      --kuning-gelap: #ca8a04;
+      --kuning-teks: #fef08a;
+      --aksen-hijau: #16a34a;
+      --aksen-hijau-terang: #4ade80;
+      --teks-utama: #fafafa;
+      --teks-redup: #a1a1aa;
+      --garis: rgba(250, 204, 21, 0.16);
+      --garis-kuat: rgba(250, 204, 21, 0.36);
+      --garis-hijau: rgba(74, 222, 128, 0.42);
+      --bayangan: 0 18px 40px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -38,15 +39,15 @@
       color: var(--teks-utama);
       background-color: var(--bg-utama);
       background-image:
-        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(16, 185, 129, 0.20) 0%, rgba(5, 13, 10, 0) 70%),
-        radial-gradient(circle at 82% 14%, rgba(245, 158, 11, 0.12) 0%, transparent 38%);
+        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(250, 204, 21, 0.16) 0%, rgba(9, 9, 11, 0) 72%),
+        radial-gradient(circle at 80% 18%, rgba(234, 179, 8, 0.10) 0%, transparent 40%);
       line-height: 1.65;
       overflow-x: hidden;
     }
 
     /* Pita Pengumuman Atas */
     .top-announcement {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16) 0%, rgba(16, 185, 129, 0.18) 50%, rgba(245, 158, 11, 0.16) 100%);
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.14) 0%, rgba(234, 179, 8, 0.22) 50%, rgba(250, 204, 21, 0.14) 100%);
       border-bottom: 1px solid var(--garis);
       padding: 7px 20px;
       font-size: 0.82rem;
@@ -65,9 +66,9 @@
     }
 
     .announcement-badge {
-      background-color: rgba(245, 158, 11, 0.2);
-      border: 1px solid var(--garis-emas);
-      color: var(--emas-teks);
+      background-color: rgba(250, 204, 21, 0.18);
+      border: 1px solid var(--garis-kuat);
+      color: var(--kuning-teks);
       font-size: 0.7rem;
       font-weight: 700;
       padding: 2px 9px;
@@ -77,26 +78,26 @@
     }
 
     .announcement-link {
-      color: var(--emas-cerah);
+      color: var(--kuning-terang);
       text-decoration: none;
       font-weight: 700;
       padding: 2px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(251, 191, 36, 0.4);
+      border: 1px solid var(--garis-kuat);
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .announcement-link:hover {
-      background-color: var(--emas);
-      color: #09110e;
+      background-color: var(--kuning-utama);
+      color: #09090b;
     }
 
-    /* Header & Navigasi Glassmorphism Gelap */
+    /* Header & Navigasi */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(7, 17, 13, 0.82);
+      background-color: rgba(9, 9, 11, 0.86);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--garis);
     }
@@ -123,12 +124,12 @@
       width: 38px;
       height: 38px;
       border-radius: 9px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(245, 158, 11, 0.22));
-      border: 1px solid var(--garis-emas);
+      background-color: #09090b;
+      border: 1px solid var(--garis-kuat);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
+      padding: 3px;
       flex-shrink: 0;
     }
 
@@ -162,20 +163,21 @@
     }
 
     .nav-menu a:hover {
-      color: var(--teks-utama);
+      color: var(--kuning-terang);
     }
 
     .nav-cta {
-      background: linear-gradient(135deg, var(--hijau-terang), #059669) !important;
-      color: #ffffff !important;
+      background: linear-gradient(135deg, var(--kuning-terang), var(--kuning-utama)) !important;
+      color: #09090b !important;
       padding: 7px 16px !important;
       border-radius: 999px;
       font-size: 0.85rem !important;
-      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.28);
+      font-weight: 700 !important;
+      box-shadow: 0 4px 16px rgba(250, 204, 21, 0.24);
     }
 
     .nav-cta:hover {
-      filter: brightness(1.08);
+      filter: brightness(1.06);
     }
 
     .container {
@@ -184,16 +186,15 @@
       padding: 0 20px;
     }
 
-    /* Hero Terpusat dengan Cahaya Ambient & 3 Kartu Metrik */
+    /* Hero Terpusat dengan Cahaya Kuning Logo & 3 Kartu Metrik */
     .hero {
       position: relative;
       padding: 56px 0 64px;
       text-align: center;
       border-bottom: 1px solid var(--garis);
       background:
-        radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.24) 0%, transparent 52%),
-        radial-gradient(circle at 76% 24%, rgba(245, 158, 11, 0.16) 0%, transparent 40%),
-        linear-gradient(180deg, rgba(10, 26, 20, 0.72) 0%, rgba(5, 13, 10, 0.96) 100%);
+        radial-gradient(circle at 50% 16%, rgba(250, 204, 21, 0.18) 0%, transparent 52%),
+        linear-gradient(180deg, rgba(24, 24, 28, 0.78) 0%, rgba(9, 9, 11, 0.98) 100%);
     }
 
     .hero-breadcrumb {
@@ -211,9 +212,9 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--emas-teks);
-      background-color: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--kuning-teks);
+      background-color: rgba(250, 204, 21, 0.10);
+      border: 1px solid var(--garis-kuat);
       padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 18px;
@@ -228,8 +229,8 @@
       color: #ffffff;
     }
 
-    .hero h1 span.sorotan-emas {
-      background: linear-gradient(90deg, var(--emas-cerah), #f97316);
+    .hero h1 span.sorotan-kuning {
+      background: linear-gradient(90deg, var(--kuning-terang), var(--kuning-utama), var(--kuning-gelap));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -264,20 +265,22 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--emas-cerah), var(--emas));
-      color: #0b1410;
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.25);
+      background: linear-gradient(135deg, var(--kuning-terang), var(--kuning-utama));
+      color: #09090b;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(250, 204, 21, 0.22);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 12px 26px rgba(250, 204, 21, 0.34);
     }
 
     .btn-wa {
-      background: linear-gradient(135deg, var(--hijau-terang), #059669);
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+      background: linear-gradient(135deg, var(--kuning-utama), var(--kuning-gelap));
+      color: #09090b;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(234, 179, 8, 0.22);
     }
 
     .btn-wa:hover {
@@ -293,16 +296,16 @@
 
     .btn-outline:hover {
       color: var(--teks-utama);
-      border-color: rgba(52, 211, 153, 0.45);
+      border-color: var(--garis-kuat);
     }
 
     .btn-outline.active {
-      background-color: rgba(16, 185, 129, 0.18);
-      color: var(--hijau-cerah);
-      border-color: var(--hijau-cerah);
+      background-color: rgba(250, 204, 21, 0.16);
+      color: var(--kuning-terang);
+      border-color: var(--kuning-utama);
     }
 
-    /* 3 Kartu Metrik/Unggulan di Bawah Hero seperti Referensi */
+    /* 3 Kartu Metrik/Unggulan di Bawah Hero */
     .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, minmax(220px, 1fr));
@@ -311,7 +314,7 @@
     }
 
     .stat-card {
-      background: linear-gradient(180deg, rgba(16, 38, 30, 0.85) 0%, rgba(8, 19, 15, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(24, 24, 28, 0.92) 0%, rgba(11, 11, 14, 0.96) 100%);
       border: 1px solid var(--garis);
       border-radius: 14px;
       padding: 22px 24px;
@@ -329,7 +332,7 @@
     .stat-angka small {
       font-size: 0.95rem;
       font-weight: 600;
-      color: var(--emas-cerah);
+      color: var(--kuning-terang);
     }
 
     .stat-label {
@@ -347,7 +350,7 @@
     }
 
     section.bagian:nth-of-type(even) {
-      background-color: rgba(10, 24, 19, 0.55);
+      background-color: rgba(17, 17, 20, 0.65);
     }
 
     .judul-bagian {
@@ -367,7 +370,7 @@
       width: 64px;
       height: 3px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--hijau-cerah) 58%, var(--emas-cerah) 58%);
+      background: linear-gradient(90deg, var(--kuning-terang), var(--kuning-gelap));
     }
 
     .subjudul-bagian {
@@ -395,20 +398,20 @@
     }
 
     .kartu {
-      background: linear-gradient(180deg, rgba(16, 38, 30, 0.85) 0%, rgba(8, 19, 15, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(24, 24, 28, 0.92) 0%, rgba(11, 11, 14, 0.96) 100%);
       border: 1px solid var(--garis);
-      border-top: 3px solid var(--hijau-cerah);
+      border-top: 3px solid var(--kuning-utama);
       border-radius: 14px;
       padding: 22px;
       box-shadow: var(--bayangan);
     }
 
-    .kartu-aksen-emas {
-      border-top-color: var(--emas-cerah);
+    .kartu-aksen-hijau {
+      border-top-color: var(--aksen-hijau-terang);
     }
 
-    .kartu-aksen-biru {
-      border-top-color: #38bdf8;
+    .kartu-aksen-terang {
+      border-top-color: var(--kuning-terang);
     }
 
     .kartu h3 {
@@ -455,22 +458,16 @@
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
-      background-color: rgba(16, 185, 129, 0.16);
-      color: var(--hijau-cerah);
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      background-color: rgba(250, 204, 21, 0.14);
+      color: var(--kuning-teks);
+      border: 1px solid var(--garis-kuat);
       margin-bottom: 10px;
     }
 
-    .badge-emas {
-      background-color: rgba(245, 158, 11, 0.16);
-      color: var(--emas-teks);
-      border-color: rgba(251, 191, 36, 0.35);
-    }
-
-    .badge-biru {
-      background-color: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.3);
+    .badge-hijau {
+      background-color: rgba(74, 222, 128, 0.12);
+      color: var(--aksen-hijau-terang);
+      border-color: var(--garis-hijau);
     }
 
     .jadwal-kegiatan {
@@ -478,16 +475,16 @@
       padding-top: 10px;
       border-top: 1px dashed var(--garis);
       font-size: 0.86rem;
-      color: var(--emas-teks);
+      color: var(--kuning-terang);
       font-weight: 600;
     }
 
     /* PSB */
     .flyer-ppdb {
-      border-top-color: var(--emas-cerah);
+      border-top-color: var(--kuning-terang);
       margin-bottom: 24px;
       text-align: center;
-      background: linear-gradient(180deg, rgba(36, 28, 10, 0.78) 0%, rgba(9, 21, 17, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(42, 34, 8, 0.76) 0%, rgba(12, 12, 15, 0.96) 100%);
     }
 
     .flyer-img {
@@ -535,15 +532,15 @@
       font-size: 0.94rem;
       font-family: inherit;
       color: var(--teks-utama);
-      background-color: rgba(5, 13, 10, 0.75);
+      background-color: var(--bg-utama);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .form-group input:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: var(--hijau-cerah);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+      border-color: var(--kuning-utama);
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.16);
     }
 
     .aksi-ppdb {
@@ -554,7 +551,7 @@
     }
 
     .ringkasan-box {
-      background-color: rgba(5, 13, 10, 0.78);
+      background-color: var(--bg-utama);
       border: 1px solid var(--garis);
       border-radius: 8px;
       padding: 14px;
@@ -568,7 +565,7 @@
     .pesan-status {
       margin-top: 10px;
       font-size: 0.86rem;
-      color: var(--hijau-cerah);
+      color: var(--kuning-terang);
       font-weight: 600;
       min-height: 20px;
     }
@@ -582,9 +579,9 @@
     }
 
     .kartu-kontak {
-      background: linear-gradient(180deg, rgba(42, 32, 9, 0.78) 0%, rgba(12, 24, 19, 0.94) 100%);
-      border-color: var(--garis-emas);
-      border-top-color: var(--hijau-cerah);
+      background: linear-gradient(180deg, rgba(46, 37, 8, 0.82) 0%, rgba(14, 14, 17, 0.96) 100%);
+      border-color: var(--garis-kuat);
+      border-top-color: var(--aksen-hijau-terang);
       font-size: 0.9rem;
     }
 
@@ -593,9 +590,9 @@
     }
 
     .kartu-donasi {
-      background: linear-gradient(180deg, rgba(42, 32, 9, 0.78) 0%, rgba(12, 24, 19, 0.94) 100%);
-      border-color: var(--garis-emas);
-      border-top-color: var(--emas-cerah);
+      background: linear-gradient(180deg, rgba(46, 37, 8, 0.82) 0%, rgba(14, 14, 17, 0.96) 100%);
+      border-color: var(--garis-kuat);
+      border-top-color: var(--kuning-terang);
       font-size: 0.9rem;
     }
 
@@ -671,7 +668,7 @@
     }
 
     .donasi-list a {
-      color: var(--emas-cerah);
+      color: var(--kuning-terang);
       font-weight: 600;
       text-decoration: none;
     }
@@ -684,18 +681,18 @@
       display: inline-block;
       margin-top: 2px;
       padding: 5px 12px;
-      background-color: rgba(245, 158, 11, 0.16);
-      border: 1px solid var(--garis-emas);
+      background-color: rgba(250, 204, 21, 0.16);
+      border: 1px solid var(--garis-kuat);
       border-radius: 6px;
       font-size: 0.9rem;
       font-weight: 700;
-      color: var(--emas-teks);
+      color: var(--kuning-teks);
       letter-spacing: 0.03em;
     }
 
-    /* Footer Multi-Kolom Seperti Referensi */
+    /* Footer Multi-Kolom */
     footer {
-      background: linear-gradient(180deg, rgba(6, 15, 12, 0.92) 0%, #030806 100%);
+      background: linear-gradient(180deg, rgba(12, 12, 15, 0.95) 0%, #050506 100%);
       padding: 46px 0 28px;
       color: var(--teks-redup);
       font-size: 0.86rem;
@@ -726,8 +723,8 @@
 
     .footer-pill {
       font-size: 0.75rem;
-      color: var(--teks-utama);
-      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--kuning-teks);
+      background-color: rgba(250, 204, 21, 0.08);
       border: 1px solid var(--garis);
       padding: 4px 10px;
       border-radius: 6px;
@@ -754,7 +751,7 @@
     }
 
     .footer-col a:hover {
-      color: var(--emas-cerah);
+      color: var(--kuning-terang);
     }
 
     .footer-bottom {
@@ -779,8 +776,8 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+      border: 2px solid var(--kuning-utama);
       transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
@@ -935,7 +932,7 @@
   <div class="top-announcement">
     <div class="announcement-inner">
       <span class="announcement-badge">Info PSB</span>
-      <span>Telah Dibuka.</span>
+      <span>Pendaftaran Santriwati Baru Telah Dibuka.</span>
       <a href="#ppdb" class="announcement-link">Daftar Sekarang →</a>
     </div>
   </div>
@@ -964,8 +961,9 @@
 
   <section id="beranda" class="hero">
     <div class="container">
+      <div class="hero-breadcrumb">Beranda / PKBM / Rumah Tahfizh Cahaya Quran</div>
       <div class="hero-tag">PKBM • Khusus Akhwat • Boarding &amp; Fullday SCHOOL</div>
-      <h1>Rumah Tahfizh Cahaya Quran <span class="sorotan-emas">(RTCQ)</span></h1>
+      <h1>Rumah Tahfizh Cahaya Quran <span class="sorotan-kuning">(RTCQ)</span></h1>
       <p>
         "Tempat bertumbuh generasi Qurani Hafal, Paham, Amalkan!"
       </p>
@@ -1009,7 +1007,7 @@
             </p>
           </div>
 
-          <div class="kartu kartu-aksen-emas">
+          <div class="kartu kartu-aksen-terang">
             <h3>Misi &amp; Program Utama</h3>
             <ul>
               <li>Menanamkan kecintaan kepada Al-Quran sejak dini dengan pendekatan yang ramah.</li>
@@ -1044,15 +1042,15 @@
           <div class="jadwal-kegiatan">Senin – Jumat • 07.30 &amp; 15.30 WIB</div>
         </article>
 
-        <article class="kartu item-kegiatan kartu-aksen-biru" data-kategori="kajian">
-          <span class="badge badge-biru">Kajian &amp; Adab</span>
+        <article class="kartu item-kegiatan kartu-aksen-hijau" data-kategori="kajian">
+          <span class="badge badge-hijau">Kajian &amp; Adab</span>
           <h3>Pembinaan Adab &amp; Tahsin</h3>
           <p>Latihan makhraj, hukum tajwid, serta pembiasaan adab harian santri.</p>
           <div class="jadwal-kegiatan">Rabu &amp; Sabtu • 08.00 WIB</div>
         </article>
 
-        <article class="kartu item-kegiatan kartu-aksen-emas" data-kategori="khusus">
-          <span class="badge badge-emas">Kegiatan Khusus</span>
+        <article class="kartu item-kegiatan kartu-aksen-terang" data-kategori="khusus">
+          <span class="badge">Kegiatan Khusus</span>
           <h3>Simaan &amp; Mabit Pekanan</h3>
           <p>Simaan hafalan bersama dan kegiatan pembinaan karakter serta kebersamaan.</p>
           <div class="jadwal-kegiatan">Sabtu Sore – Ahad Pagi</div>
@@ -1109,7 +1107,7 @@
           <div id="pesanStatus" class="pesan-status" aria-live="polite"></div>
         </form>
 
-        <div id="areaDataCetak" class="kartu kartu-aksen-biru">
+        <div id="areaDataCetak" class="kartu kartu-aksen-hijau">
           <h3>Data Calon Peserta Didik Baru</h3>
           <div id="ringkasanPpdb" class="ringkasan-box">Isi formulir di samping untuk memperbarui data calon peserta didik baru secara otomatis.</div>
         </div>
