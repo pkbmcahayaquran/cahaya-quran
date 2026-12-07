@@ -55,18 +55,16 @@
       pointer-events: none;
       background-image: url("lOGO rtcq (2).png");
       background-repeat: no-repeat;
-      background-position: center 46%;
+      background-position: center 54%;
       background-size: min(560px, 78vw);
       opacity: 0.085;
       filter: blur(0.4px) saturate(1.15) drop-shadow(0 0 28px rgba(250, 204, 21, 0.45));
     }
 
-    /* Pastikan seluruh konten berada di atas lapisan background logo */
     .top-announcement,
     .site-header,
     section,
-    footer,
-    .wa-float {
+    footer {
       position: relative;
       z-index: 1;
     }
@@ -221,31 +219,14 @@
       padding: 0 20px;
     }
 
-    /* Hero Bercahaya Keemasan dengan Logo Watermark Lembut */
+    /* Hero Bercahaya Keemasan (tanpa gambar background logo di bagian hero) */
     .hero {
       position: relative;
       padding: 58px 0 64px;
       text-align: center;
       border-bottom: 1px solid var(--garis);
       background:
-        url("lOGO rtcq (2).png") center 38% / min(380px, 62vw) no-repeat,
-        radial-gradient(circle at 50% 20%, rgba(253, 224, 71, 0.34) 0%, rgba(254, 249, 195, 0.22) 48%, rgba(255, 253, 245, 0.78) 85%);
-      background-blend-mode: soft-light, normal;
-    }
-
-    /* Selubung cahaya lembut agar teks hero selalu kontras & mudah dibaca */
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(255, 253, 245, 0.62) 0%, rgba(254, 249, 231, 0.78) 100%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .hero .container {
-      position: relative;
-      z-index: 1;
+        radial-gradient(circle at 50% 20%, rgba(253, 224, 71, 0.34) 0%, rgba(254, 249, 195, 0.22) 48%, rgba(255, 253, 245, 0.88) 85%);
     }
 
     .hero-breadcrumb {
@@ -925,7 +906,6 @@
     /* Aturan Cetak: Hanya mencetak Flyer dan Data Calon Peserta Baru */
     @media print {
       body::before,
-      .hero::before,
       .top-announcement,
       .site-header,
       .hero,
