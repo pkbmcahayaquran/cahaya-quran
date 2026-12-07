@@ -38,15 +38,23 @@
 
     body {
       position: relative;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Candara, Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 0.96rem;
       color: var(--teks-utama);
       background-color: var(--bg-utama);
       background-image:
         radial-gradient(ellipse 80% 48% at 50% 0%, rgba(250, 204, 21, 0.28) 0%, rgba(254, 249, 231, 0.65) 55%, rgba(255, 253, 245, 0.96) 100%),
         radial-gradient(circle at 85% 20%, rgba(253, 224, 71, 0.22) 0%, transparent 45%),
         radial-gradient(circle at 15% 75%, rgba(254, 240, 138, 0.28) 0%, transparent 45%);
-      line-height: 1.65;
+      line-height: 1.6;
       overflow-x: hidden;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: Candara, Calibri, "Segoe UI", Arial, sans-serif;
     }
 
     /* Background Logo Bercahaya Halus di Seluruh Halaman */
@@ -81,8 +89,8 @@
     .top-announcement {
       background: linear-gradient(90deg, #fef08a 0%, #fde047 50%, #fef08a 100%);
       border-bottom: 1px solid var(--garis-kuat);
-      padding: 7px 20px;
-      font-size: 0.82rem;
+      padding: 6px 18px;
+      font-size: 0.8rem;
       color: var(--emas-pekat);
       font-weight: 600;
     }
@@ -94,19 +102,19 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       text-align: center;
     }
 
     .announcement-badge {
       background-color: var(--emas-pekat);
       color: #fef9c3;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
     .announcement-link {
@@ -114,7 +122,7 @@
       color: var(--emas-pekat);
       text-decoration: none;
       font-weight: 700;
-      padding: 2px 11px;
+      padding: 2px 10px;
       border-radius: 999px;
       border: 1px solid var(--garis-kuat);
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -139,25 +147,25 @@
     .nav-container {
       max-width: 1140px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
       color: var(--teks-utama);
     }
 
     .brand-logo-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%);
       border: 1px solid var(--garis-kuat);
       box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
@@ -176,7 +184,7 @@
     }
 
     .brand-name {
-      font-size: 1rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--emas-pekat);
       letter-spacing: -0.01em;
@@ -185,14 +193,14 @@
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 18px;
       list-style: none;
     }
 
     .nav-menu a {
       text-decoration: none;
       color: var(--teks-redup);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
       transition: color 0.2s ease;
     }
@@ -204,9 +212,9 @@
     .nav-cta {
       background: linear-gradient(135deg, var(--emas-terang), var(--emas-utama)) !important;
       color: var(--emas-pekat) !important;
-      padding: 7px 16px !important;
+      padding: 6px 14px !important;
       border-radius: 999px;
-      font-size: 0.85rem !important;
+      font-size: 0.82rem !important;
       font-weight: 700 !important;
       border: 1px solid var(--garis-kuat) !important;
       box-shadow: 0 4px 14px rgba(234, 179, 8, 0.25);
@@ -225,7 +233,7 @@
     /* Hero Bercahaya Keemasan (tanpa gambar background logo di bagian hero) */
     .hero {
       position: relative;
-      padding: 58px 0 64px;
+      padding: 50px 0 56px;
       text-align: center;
       border-bottom: 1px solid var(--garis);
       background:
@@ -233,9 +241,9 @@
     }
 
     .hero-breadcrumb {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--teks-redup);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       letter-spacing: 0.02em;
     }
 
@@ -243,16 +251,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--emas-pekat);
       background-color: rgba(254, 240, 138, 0.75);
       border: 1px solid var(--garis-kuat);
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: 0 0 18px rgba(250, 204, 21, 0.25);
     }
 
@@ -263,7 +271,7 @@
       line-height: 1.15;
       letter-spacing: 0.01em;
       max-width: 920px;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
       color: var(--teks-utama);
       text-shadow: 0 3px 14px rgba(250, 204, 21, 0.28);
     }
@@ -276,10 +284,10 @@
     }
 
     .hero p {
-      max-width: 680px;
-      margin: 0 auto 26px;
+      max-width: 660px;
+      margin: 0 auto 22px;
       color: var(--teks-redup);
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 500;
       text-align: center;
     }
@@ -288,15 +296,15 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 42px;
+      gap: 10px;
+      margin-bottom: 36px;
     }
 
     .btn {
       display: inline-block;
-      padding: 10px 20px;
+      padding: 9px 18px;
       border-radius: 9px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
       border: 1px solid transparent;
@@ -350,8 +358,8 @@
     /* 3 Kartu Metrik/Unggulan di Bawah Hero */
     .hero-stats {
       display: grid;
-      grid-template-columns: repeat(3, minmax(220px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(200px, 1fr));
+      gap: 16px;
       text-align: left;
     }
 
@@ -360,36 +368,36 @@
       backdrop-filter: blur(8px);
       border: 1px solid var(--garis);
       border-top: 3px solid var(--emas-utama);
-      border-radius: 14px;
-      padding: 20px 22px;
+      border-radius: 13px;
+      padding: 18px 20px;
       box-shadow: var(--bayangan);
     }
 
     .stat-angka {
-      font-size: 1.7rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--teks-utama);
       line-height: 1.2;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .stat-angka small {
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--emas-gelap);
     }
 
     .stat-label {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--teks-redup);
     }
 
     /* Bagian Konten */
     section.bagian {
-      padding: 58px 0;
+      padding: 50px 0;
       border-bottom: 1px solid var(--garis);
     }
 
@@ -400,10 +408,10 @@
     .judul-bagian {
       position: relative;
       display: inline-block;
-      font-size: 1.55rem;
+      font-size: 1.35rem;
       color: var(--emas-pekat);
       margin-bottom: 10px;
-      padding-bottom: 8px;
+      padding-bottom: 7px;
     }
 
     .judul-bagian::after {
@@ -411,15 +419,16 @@
       position: absolute;
       left: 0;
       bottom: 0;
-      width: 64px;
-      height: 3.5px;
+      width: 58px;
+      height: 3px;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--emas-utama), var(--emas-gelap));
     }
 
     .subjudul-bagian {
+      font-size: 0.93rem;
       color: var(--teks-redup);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       max-width: 820px;
       text-align: justify;
     }
@@ -428,7 +437,7 @@
     .profil-layout {
       display: grid;
       grid-template-columns: minmax(280px, 1.08fr) minmax(300px, 1fr);
-      gap: 28px;
+      gap: 24px;
       align-items: start;
     }
 
@@ -438,7 +447,7 @@
 
     .visi-misi-stack {
       display: grid;
-      gap: 18px;
+      gap: 16px;
     }
 
     .kartu {
@@ -446,8 +455,8 @@
       backdrop-filter: blur(8px);
       border: 1px solid var(--garis);
       border-top: 3px solid var(--emas-utama);
-      border-radius: 14px;
-      padding: 22px;
+      border-radius: 13px;
+      padding: 20px;
       box-shadow: var(--bayangan);
     }
 
@@ -461,17 +470,19 @@
 
     .kartu h3 {
       color: var(--emas-pekat);
-      margin-bottom: 8px;
-      font-size: 1.08rem;
+      margin-bottom: 7px;
+      font-size: 1rem;
     }
 
     .kartu p {
+      font-size: 0.92rem;
       color: var(--teks-redup);
       text-align: justify;
     }
 
     .kartu ul {
       padding-left: 18px;
+      font-size: 0.92rem;
       color: var(--teks-redup);
     }
 
@@ -480,33 +491,33 @@
     }
 
     .kartu li + li {
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     /* Kegiatan */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 22px;
+      gap: 8px;
+      margin-bottom: 20px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
     }
 
     .badge {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
       background-color: #fef08a;
       color: var(--emas-pekat);
       border: 1px solid var(--garis-kuat);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .badge-hijau {
@@ -516,10 +527,10 @@
     }
 
     .jadwal-kegiatan {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 11px;
+      padding-top: 9px;
       border-top: 1px dashed var(--garis);
-      font-size: 0.86rem;
+      font-size: 0.83rem;
       color: var(--emas-gelap);
       font-weight: 700;
     }
@@ -527,14 +538,14 @@
     /* PSB */
     .flyer-ppdb {
       border-top-color: var(--emas-utama);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       text-align: center;
       background: linear-gradient(180deg, rgba(254, 249, 195, 0.78) 0%, rgba(255, 255, 255, 0.92) 100%);
     }
 
     .flyer-img {
       width: 100%;
-      max-width: 780px;
+      max-width: 760px;
       height: auto;
       border-radius: 10px;
       border: 1px solid var(--garis);
@@ -544,38 +555,37 @@
 
     .flyer-info {
       margin-top: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--teks-redup);
       text-align: center;
     }
 
     .ppdb-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
       align-items: start;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .form-group label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--teks-utama);
     }
 
     .form-group input,
     .form-group textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1px solid var(--garis-kuat);
       border-radius: 8px;
-      font-size: 0.94rem;
-      font-family: inherit;
+      font-size: 0.9rem;
       color: var(--teks-utama);
       background-color: rgba(255, 255, 255, 0.95);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -592,34 +602,34 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .ringkasan-box {
       background-color: rgba(255, 253, 245, 0.95);
       border: 1px solid var(--garis-kuat);
       border-radius: 8px;
-      padding: 14px;
+      padding: 13px;
       white-space: pre-line;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--teks-utama);
-      min-height: 150px;
+      min-height: 140px;
       text-align: left;
     }
 
     .pesan-status {
-      margin-top: 10px;
-      font-size: 0.86rem;
+      margin-top: 9px;
+      font-size: 0.82rem;
       color: var(--aksen-hijau);
       font-weight: 700;
-      min-height: 20px;
+      min-height: 18px;
     }
 
     /* Kontak & Donasi */
     .kontak-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
       align-items: start;
     }
 
@@ -627,36 +637,36 @@
       background: linear-gradient(180deg, rgba(254, 249, 195, 0.84) 0%, rgba(255, 255, 255, 0.92) 100%);
       border-color: var(--garis-kuat);
       border-top-color: var(--aksen-hijau-terang);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .kartu-kontak h3 {
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .kartu-donasi {
       background: linear-gradient(180deg, rgba(254, 249, 195, 0.84) 0%, rgba(255, 255, 255, 0.92) 100%);
       border-color: var(--garis-kuat);
       border-top-color: var(--emas-utama);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .kartu-donasi h3 {
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .daftar-kontak {
       list-style: none;
       display: grid;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 9px;
+      margin-top: 9px;
       color: var(--teks-redup);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       line-height: 1.5;
     }
 
     .daftar-kontak li {
-      padding-bottom: 8px;
+      padding-bottom: 7px;
       border-bottom: 1px solid var(--garis);
       text-align: justify;
     }
@@ -680,8 +690,8 @@
     }
 
     .ikon-kontak {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
@@ -689,8 +699,8 @@
     }
 
     .ikon-kontak svg {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       display: block;
     }
 
@@ -700,7 +710,7 @@
       gap: 5px;
       margin-top: 8px;
       color: var(--teks-redup);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       line-height: 1.45;
     }
 
@@ -721,11 +731,11 @@
     .donasi-rek {
       display: inline-block;
       margin-top: 2px;
-      padding: 5px 12px;
+      padding: 4px 11px;
       background-color: #ffffff;
       border: 1px solid var(--garis-kuat);
       border-radius: 6px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--emas-pekat);
       letter-spacing: 0.03em;
@@ -735,24 +745,24 @@
     footer {
       background: linear-gradient(180deg, rgba(254, 249, 195, 0.72) 0%, #fef3c7 100%);
       border-top: 1px solid var(--garis-kuat);
-      padding: 46px 0 28px;
+      padding: 40px 0 24px;
       color: var(--teks-redup);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: minmax(250px, 1.4fr) repeat(3, minmax(150px, 1fr));
-      gap: 28px;
-      padding-bottom: 30px;
+      grid-template-columns: minmax(240px, 1.4fr) repeat(3, minmax(140px, 1fr));
+      gap: 24px;
+      padding-bottom: 26px;
       border-bottom: 1px solid var(--garis-kuat);
       text-align: left;
     }
 
     .footer-desc {
-      margin-top: 12px;
+      margin-top: 10px;
       color: var(--teks-redup);
-      line-height: 1.55;
+      line-height: 1.5;
       max-width: 340px;
     }
 
@@ -760,31 +770,31 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .footer-pill {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--emas-pekat);
       background-color: rgba(255, 255, 255, 0.85);
       border: 1px solid var(--garis-kuat);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 6px;
     }
 
     .footer-col h4 {
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--emas-pekat);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .footer-col ul {
       list-style: none;
       display: grid;
-      gap: 8px;
+      gap: 7px;
     }
 
     .footer-col a {
@@ -800,21 +810,21 @@
     }
 
     .footer-bottom {
-      padding-top: 18px;
+      padding-top: 16px;
       text-align: center;
       color: var(--emas-pekat);
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     /* Tombol WhatsApp Melayang di Pojok Bawah */
     .wa-float {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
+      right: 18px;
+      bottom: 18px;
       z-index: 200;
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background-color: #25d366;
       color: #ffffff;
@@ -833,8 +843,8 @@
     }
 
     .wa-float svg {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       fill: currentColor;
       display: block;
     }
@@ -845,55 +855,73 @@
       }
 
       .footer-grid {
-        grid-template-columns: repeat(2, minmax(180px, 1fr));
+        grid-template-columns: repeat(2, minmax(170px, 1fr));
       }
     }
 
     @media (max-width: 820px) {
       .hero h1 {
-        font-size: 2.5rem;
+        font-size: 2.45rem;
       }
 
       .profil-layout {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 18px;
       }
     }
 
     @media (max-width: 640px) {
+      body {
+        font-size: 0.92rem;
+      }
+
       .nav-container {
-        padding: 10px 16px;
-        gap: 10px;
-      }
-
-      .brand-logo-box {
-        width: 34px;
-        height: 34px;
-      }
-
-      .brand-name {
-        font-size: 0.88rem;
-      }
-
-      .nav-menu {
+        padding: 9px 14px;
         gap: 8px;
       }
 
+      .brand-logo-box {
+        width: 32px;
+        height: 32px;
+      }
+
+      .brand-name {
+        font-size: 0.84rem;
+      }
+
+      .nav-menu {
+        gap: 7px;
+      }
+
       .nav-menu a {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
       }
 
       .nav-cta {
-        padding: 6px 10px !important;
-        font-size: 0.76rem !important;
+        padding: 5px 10px !important;
+        font-size: 0.74rem !important;
       }
 
       .hero {
-        padding: 40px 0 48px;
+        padding: 36px 0 42px;
       }
 
       .hero h1 {
         font-size: 2.05rem;
+      }
+
+      .hero p {
+        font-size: 0.9rem;
+      }
+
+      .judul-bagian {
+        font-size: 1.2rem;
+      }
+
+      .subjudul-bagian,
+      .kartu p,
+      .kartu ul {
+        font-size: 0.88rem;
       }
 
       .footer-grid {
@@ -901,15 +929,15 @@
       }
 
       .wa-float {
-        right: 16px;
-        bottom: 16px;
-        width: 52px;
-        height: 52px;
+        right: 14px;
+        bottom: 14px;
+        width: 48px;
+        height: 48px;
       }
 
       .wa-float svg {
-        width: 26px;
-        height: 26px;
+        width: 24px;
+        height: 24px;
       }
     }
 
