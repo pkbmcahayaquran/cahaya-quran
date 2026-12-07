@@ -85,6 +85,55 @@
       z-index: 200;
     }
 
+    /* Animasi Kartu Hidup */
+    @keyframes kartuMuncul {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes mengambangHalus {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .anim-kartu {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition:
+        opacity 0.55s ease,
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
+      will-change: transform, opacity;
+    }
+
+    .anim-kartu.terlihat {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .stat-card {
+      animation: mengambangHalus 4.8s ease-in-out infinite;
+    }
+
+    .stat-card:nth-child(2) {
+      animation-delay: 0.9s;
+    }
+
+    .stat-card:nth-child(3) {
+      animation-delay: 1.8s;
+    }
+
     /* Pita Pengumuman Atas */
     .top-announcement {
       background: linear-gradient(90deg, #fef08a 0%, #fde047 50%, #fef08a 100%);
@@ -371,6 +420,14 @@
       border-radius: 13px;
       padding: 18px 20px;
       box-shadow: var(--bayangan);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat-card:hover {
+      animation-play-state: paused;
+      transform: translateY(-6px) scale(1.015);
+      border-color: var(--garis-kuat);
+      box-shadow: 0 16px 34px rgba(161, 98, 7, 0.16);
     }
 
     .stat-angka {
@@ -458,6 +515,13 @@
       border-radius: 13px;
       padding: 20px;
       box-shadow: var(--bayangan);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .kartu:hover {
+      transform: translateY(-5px);
+      border-color: var(--garis-kuat);
+      box-shadow: 0 16px 34px rgba(161, 98, 7, 0.14);
     }
 
     .kartu-aksen-hijau {
@@ -680,6 +744,30 @@
       border-bottom: none;
     }
 
+    .alamat-baris {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      text-align: justify;
+    }
+
+    .ikon-alamat {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--emas-pekat);
+    }
+
+    .ikon-alamat svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
     .kontak-baris {
       display: inline-flex;
       align-items: center;
@@ -726,6 +814,32 @@
       color: var(--emas-pekat);
       font-weight: 700;
       text-decoration: underline;
+    }
+
+    .bank-bsi-baris {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--teks-utama);
+    }
+
+    .logo-bsi-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #00a39d 0%, #00796b 100%);
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 5px rgba(0, 121, 107, 0.22);
+      flex-shrink: 0;
     }
 
     .donasi-rek {
@@ -852,6 +966,22 @@
       fill: currentColor;
       display: block;
       flex-shrink: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stat-card {
+        animation: none;
+      }
+
+      .anim-kartu,
+      .kartu,
+      .stat-card,
+      .btn,
+      .wa-float {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
 
     @media (max-width: 900px) {
@@ -996,6 +1126,8 @@
         border: 1px solid #d1d5db !important;
         border-top-width: 3px !important;
         box-shadow: none !important;
+        opacity: 1 !important;
+        transform: none !important;
         margin-bottom: 16px !important;
         page-break-inside: avoid;
       }
@@ -1017,7 +1149,7 @@
   <div class="top-announcement">
     <div class="announcement-inner">
       <span class="announcement-badge">Info PSB</span>
-      <span>Telah Dibuka.</span>
+      <span>Pendaftaran Santriwati Baru (Program Boarding &amp; Fullday).Telah Dibuka.</span>
       <a href="#ppdb" class="announcement-link">Daftar Sekarang →</a>
     </div>
   </div>
@@ -1046,6 +1178,7 @@
 
   <section id="beranda" class="hero">
     <div class="container">
+      <div class="hero-breadcrumb">Beranda / PKBM / Rumah Tahfizh Cahaya Quran</div>
       <div class="hero-tag">PKBM • Khusus Akhwat • Boarding &amp; Fullday SCHOOL</div>
       <h1>Rumah Tahfizh Cahaya Quran <span class="sorotan-kuning">(RTCQ)</span></h1>
       <p>
@@ -1084,14 +1217,14 @@
         </div>
 
         <div class="visi-misi-stack">
-          <div class="kartu">
+          <div class="kartu anim-kartu">
             <h3>Visi</h3>
             <p>
               Mewujudkan generasi Qurani yang berakhlak mulia, kuat hafalannya, dan mengamalkan nilai Al-Quran dalam kehidupan sehari-hari.
             </p>
           </div>
 
-          <div class="kartu kartu-aksen-terang">
+          <div class="kartu kartu-aksen-terang anim-kartu">
             <h3>Misi &amp; Program Utama</h3>
             <ul>
               <li>Menanamkan kecintaan kepada Al-Quran sejak dini dengan pendekatan yang ramah.</li>
@@ -1119,21 +1252,21 @@
       </div>
 
       <div class="grid-3" id="daftarKegiatan">
-        <article class="kartu item-kegiatan" data-kategori="tahfizh">
+        <article class="kartu item-kegiatan anim-kartu" data-kategori="tahfizh">
           <span class="badge">Tahfizh</span>
           <h3>Halaqah Setoran &amp; Murajaah</h3>
           <p>Pendampingan setoran hafalan baru serta pengulangan hafalan lama bersama pembimbing.</p>
           <div class="jadwal-kegiatan">Senin – Jumat • 07.30 &amp; 15.30 WIB</div>
         </article>
 
-        <article class="kartu item-kegiatan kartu-aksen-hijau" data-kategori="kajian">
+        <article class="kartu item-kegiatan kartu-aksen-hijau anim-kartu" data-kategori="kajian">
           <span class="badge badge-hijau">Kajian &amp; Adab</span>
           <h3>Pembinaan Adab &amp; Tahsin</h3>
           <p>Latihan makhraj, hukum tajwid, serta pembiasaan adab harian santri.</p>
           <div class="jadwal-kegiatan">Rabu &amp; Sabtu • 08.00 WIB</div>
         </article>
 
-        <article class="kartu item-kegiatan kartu-aksen-terang" data-kategori="khusus">
+        <article class="kartu item-kegiatan kartu-aksen-terang anim-kartu" data-kategori="khusus">
           <span class="badge">Kegiatan Khusus</span>
           <h3>Simaan &amp; Mabit Pekanan</h3>
           <p>Simaan hafalan bersama dan kegiatan pembinaan karakter serta kebersamaan.</p>
@@ -1150,7 +1283,7 @@
         Isi data calon santri di bawah ini, lalu klik <strong>Salin &amp; Kirim ke WA Admin</strong> (+6285195904158) atau cetak data beserta flyer.
       </p>
 
-      <div id="areaFlyer" class="kartu flyer-ppdb">
+      <div id="areaFlyer" class="kartu flyer-ppdb anim-kartu">
         <img
           id="gambarFlyer"
           src="flayer.rtcq"
@@ -1163,7 +1296,7 @@
       </div>
 
       <div class="ppdb-grid">
-        <form id="formPpdb" class="kartu">
+        <form id="formPpdb" class="kartu anim-kartu">
           <div class="form-group">
             <label for="namaSantri">Nama Lengkap Calon Santri</label>
             <input type="text" id="namaSantri" placeholder="Contoh: Aisyah Humaira" required />
@@ -1191,7 +1324,7 @@
           <div id="pesanStatus" class="pesan-status" aria-live="polite"></div>
         </form>
 
-        <div id="areaDataCetak" class="kartu kartu-aksen-hijau">
+        <div id="areaDataCetak" class="kartu kartu-aksen-hijau anim-kartu">
           <h3>Data Calon Peserta Didik Baru</h3>
           <div id="ringkasanPpdb" class="ringkasan-box">Isi formulir di samping untuk memperbarui data calon peserta didik baru secara otomatis.</div>
         </div>
@@ -1203,12 +1336,18 @@
     <div class="container">
       <h2 class="judul-bagian">Kontak</h2>
       <div class="kontak-grid">
-        <div class="kartu kartu-kontak">
+        <div class="kartu kartu-kontak anim-kartu">
           <h3>Informasi &amp; Media Sosial Kami</h3>
           <ul class="daftar-kontak">
             <li>
-              <strong>Alamat RTCQ :</strong>
-              Jl. Abu Bakar Ash Siddiq Blok A1. No 58 Kelurahan Rancanumpang Kecamatan Gedebage Kota Bandung 40294.
+              <div class="alamat-baris">
+                <span class="ikon-alamat" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                  </svg>
+                </span>
+                <span>Jl. Abu Bakar Ash Siddiq Blok A1. No 58 Kelurahan Rancanumpang Kecamatan Gedebage Kota Bandung 40294.</span>
+              </div>
             </li>
             <li>
               <span class="kontak-baris">
@@ -1255,10 +1394,15 @@
           </ul>
         </div>
 
-        <div class="kartu kartu-donasi">
+        <div class="kartu kartu-donasi anim-kartu">
           <h3>Donasi Dakwah</h3>
           <ul class="donasi-list">
-            <li><strong>Bank Syariah Indonesia (BSI)</strong></li>
+            <li>
+              <span class="bank-bsi-baris">
+                <span class="logo-bsi-badge" aria-hidden="true">BSI</span>
+                <strong>Bank Syariah Indonesia (BSI)</strong>
+              </span>
+            </li>
             <li>
               <strong>No. Rek :</strong>
               <div class="donasi-rek">7700955006</div>
@@ -1341,6 +1485,30 @@
   </a>
 
   <script>
+    // Animasi kartu saat masuk viewport
+    const kartuAnimasi = document.querySelectorAll('.anim-kartu');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      kartuAnimasi.forEach((kartu) => kartu.classList.add('terlihat'));
+    } else {
+      const observerKartu = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, idx) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.classList.add('terlihat');
+              }, (idx % 3) * 80);
+              observerKartu.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+      );
+
+      kartuAnimasi.forEach((kartu) => observerKartu.observe(kartu));
+    }
+
     // Dukungan gambar flyer flayer.rtcq (termasuk jika berakhiran .jpg / .png / .webp)
     const gambarFlyer = document.getElementById('gambarFlyer');
     const infoFlyer = document.getElementById('infoFlyer');
@@ -1376,6 +1544,9 @@
         kartuKegiatan.forEach((kartu) => {
           const cocok = kategori === 'semua' || kartu.getAttribute('data-kategori') === kategori;
           kartu.style.display = cocok ? '' : 'none';
+          if (cocok) {
+            kartu.classList.add('terlihat');
+          }
         });
       });
     });
