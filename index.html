@@ -74,6 +74,7 @@
 
     .top-announcement,
     .site-header,
+    .bunting-strip,
     section,
     footer {
       position: relative;
@@ -86,17 +87,6 @@
     }
 
     /* Animasi Kartu Hidup */
-    @keyframes kartuMuncul {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
     @keyframes mengambangHalus {
       0%, 100% {
         transform: translateY(0px);
@@ -197,7 +187,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(255, 253, 245, 0.88);
+      background-color: rgba(255, 253, 245, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--garis);
       box-shadow: 0 4px 18px rgba(202, 138, 4, 0.08);
@@ -211,6 +201,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+    }
+
+    /* Pita Bendera Segitiga (Bunting) di Bawah Header */
+    .bunting-strip {
+      width: 100%;
+      height: 22px;
+      line-height: 0;
+      overflow: hidden;
+      background-color: #fffdf5;
+      border-bottom: 1px solid var(--garis);
+      box-shadow: 0 3px 8px rgba(161, 98, 7, 0.06);
+    }
+
+    .bunting-strip svg {
+      width: 100%;
+      height: 22px;
+      display: block;
     }
 
     .brand-link {
@@ -289,14 +296,15 @@
       padding: 0 20px;
     }
 
-    /* Hero Bercahaya Keemasan */
+    /* Hero Bercahaya Keemasan dengan Transisi Gelombang Bawah */
     .hero {
       position: relative;
-      padding: 50px 0 56px;
+      padding: 46px 0 88px;
       text-align: center;
-      border-bottom: 1px solid var(--garis);
       background:
-        radial-gradient(circle at 50% 20%, rgba(253, 224, 71, 0.34) 0%, rgba(254, 249, 195, 0.22) 48%, rgba(255, 253, 245, 0.88) 85%);
+        linear-gradient(135deg, rgba(113, 63, 18, 0.92) 0%, rgba(161, 98, 7, 0.88) 52%, rgba(21, 128, 61, 0.86) 100%),
+        radial-gradient(circle at 50% 20%, rgba(253, 224, 71, 0.35) 0%, transparent 65%);
+      color: #ffffff;
     }
 
     .hero-tag {
@@ -307,13 +315,13 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--emas-pekat);
-      background-color: rgba(254, 240, 138, 0.75);
-      border: 1px solid var(--garis-kuat);
+      color: #fef9c3;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(254, 240, 138, 0.45);
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 16px;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.25);
+      backdrop-filter: blur(4px);
     }
 
     .hero h1 {
@@ -324,22 +332,19 @@
       letter-spacing: 0.01em;
       max-width: 920px;
       margin: 0 auto 14px;
-      color: var(--teks-utama);
-      text-shadow: 0 3px 14px rgba(250, 204, 21, 0.28);
+      color: #ffffff;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.25);
     }
 
     .hero h1 span.sorotan-kuning {
-      background: linear-gradient(90deg, var(--emas-gelap), var(--emas-utama), #d97706);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #fde047;
     }
 
     .hero p {
       max-width: 660px;
       margin: 0 auto 22px;
-      color: var(--teks-redup);
-      font-size: 0.96rem;
+      color: #fef9c3;
+      font-size: 0.98rem;
       font-weight: 500;
       text-align: center;
     }
@@ -349,7 +354,37 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
+    }
+
+    .hero .btn-outline {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .hero .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+      border-color: #ffffff;
+    }
+
+    /* Gelombang Lengkungan di Bawah Hero */
+    .hero-wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 54px;
+      line-height: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-wave svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .btn {
@@ -369,12 +404,12 @@
       color: var(--emas-pekat);
       font-weight: 700;
       border-color: var(--garis-kuat);
-      box-shadow: 0 8px 22px rgba(234, 179, 8, 0.26);
+      box-shadow: 0 8px 22px rgba(234, 179, 8, 0.28);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(234, 179, 8, 0.36);
+      box-shadow: 0 12px 26px rgba(234, 179, 8, 0.38);
     }
 
     .btn-wa {
@@ -409,6 +444,8 @@
 
     /* 3 Kartu Metrik/Unggulan di Bawah Hero */
     .hero-stats {
+      position: relative;
+      z-index: 3;
       display: grid;
       grid-template-columns: repeat(3, minmax(200px, 1fr));
       gap: 16px;
@@ -416,7 +453,7 @@
     }
 
     .stat-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(254, 249, 231, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(254, 249, 231, 0.96) 100%);
       backdrop-filter: blur(8px);
       border: 1px solid var(--garis);
       border-top: 3px solid var(--emas-utama);
@@ -1041,7 +1078,7 @@
       }
 
       .hero {
-        padding: 36px 0 42px;
+        padding: 36px 0 76px;
       }
 
       .hero h1 {
@@ -1085,6 +1122,7 @@
       body::before,
       .top-announcement,
       .site-header,
+      .bunting-strip,
       .hero,
       .hero-tag,
       #profil,
@@ -1184,6 +1222,20 @@
     </nav>
   </header>
 
+  <!-- Pita Bendera Segitiga Berulang di Bawah Header -->
+  <div class="bunting-strip" aria-hidden="true">
+    <svg viewBox="0 0 120 22" preserveAspectRatio="none">
+      <defs>
+        <pattern id="buntingPattern" width="24" height="22" patternUnits="userSpaceOnUse">
+          <polygon points="0,0 12,0 6,22" fill="#eab308" />
+          <polygon points="12,0 24,0 18,22" fill="#15803d" />
+          <polygon points="6,0 18,0 12,14" fill="#ffffff" />
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="120" height="22" fill="url(#buntingPattern)" />
+    </svg>
+  </div>
+
   <section id="beranda" class="hero">
     <div class="container">
       <div class="hero-tag">PKBM • Khusus Akhwat • Boarding &amp; Fullday SCHOOL</div>
@@ -1210,6 +1262,13 @@
           <div class="stat-label">Tahfizhul Quran, Tauhid &amp; Psikolog Remaja</div>
         </div>
       </div>
+    </div>
+
+    <!-- Lengkungan Gelombang di Bawah Hero -->
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <path d="M0,24 C360,72 1080,-16 1440,36 L1440,70 L0,70 Z" fill="#fffdf5" />
+      </svg>
     </div>
   </section>
 
