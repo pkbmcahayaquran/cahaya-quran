@@ -48,6 +48,9 @@
     }
 
     body.modal-terbuka {
+      position: fixed;
+      left: 0;
+      right: 0;
       overflow: hidden;
     }
 
@@ -65,7 +68,7 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background-image: url("lOGO rtcq (2).png");
+      background-image: var(--bg-logo-url, url("lOGO rtcq (2).png"));
       background-repeat: no-repeat;
       background-position: center 54%;
       background-size: min(460px, 68vw);
@@ -295,6 +298,14 @@
       height: 100%;
       object-fit: contain;
       display: block;
+    }
+
+    .brand-logo-fallback {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--emas-pekat);
+      letter-spacing: 0.02em;
+      line-height: 1;
     }
 
     .brand-name {
@@ -784,13 +795,13 @@
       position: fixed;
       inset: 0;
       z-index: 400;
-      background-color: rgba(12, 10, 9, 0.68);
+      background-color: rgba(12, 10, 9, 0.72);
       backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .tasmi-modal-dialog {
@@ -801,15 +812,19 @@
       border: 1px solid var(--garis-kuat);
       border-top: 4px solid var(--emas-utama);
       border-radius: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      overscroll-behavior: contain;
       animation: munculModal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .tasmi-modal-header {
-      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 13px 18px;
       background: linear-gradient(90deg, #1c1917 0%, #292524 100%);
       color: #ffffff;
       display: flex;
@@ -821,7 +836,7 @@
     }
 
     .tasmi-modal-title h3 {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: #fde047;
       margin-bottom: 2px;
     }
@@ -835,29 +850,31 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      background-color: rgba(255, 255, 255, 0.12);
-      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      background-color: #fde047;
+      color: #1c1917;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: filter 0.2s ease, transform 0.15s ease;
     }
 
     .btn-tasmi-close:hover {
-      background-color: #fde047;
-      color: #1c1917;
+      filter: brightness(1.05);
+      transform: scale(1.02);
     }
 
     .tasmi-modal-body {
-      padding: 16px 18px 20px;
+      padding: 15px 18px 22px;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       display: grid;
-      gap: 16px;
+      gap: 15px;
+      flex: 1 1 auto;
     }
 
     .tasmi-toolbar {
@@ -900,6 +917,29 @@
       box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
     }
 
+    .tasmi-summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .tasmi-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      color: var(--emas-pekat);
+      border: 1px solid var(--garis-kuat);
+      white-space: nowrap;
+    }
+
+    .tasmi-pill.hijau {
+      background-color: #dcfce7;
+      color: var(--aksen-hijau);
+      border-color: rgba(22, 163, 74, 0.35);
+    }
+
     .tasmi-subcard {
       background-color: #ffffff;
       border: 1px solid var(--garis-kuat);
@@ -929,7 +969,7 @@
 
     table.tasmi-table {
       width: 100%;
-      min-width: 560px;
+      min-width: 620px;
       border-collapse: collapse;
       font-size: 0.84rem;
       text-align: left;
@@ -951,6 +991,15 @@
       font-weight: 700;
       font-size: 0.8rem;
       white-space: nowrap;
+    }
+
+    table.tasmi-table td.nowrap-col {
+      white-space: nowrap;
+    }
+
+    table.tasmi-table td.nama-col {
+      min-width: 155px;
+      line-height: 1.35;
     }
 
     table.tasmi-table tbody tr:nth-child(even) {
@@ -1610,24 +1659,29 @@
       }
 
       .tasmi-modal-overlay {
-        padding: 10px;
+        padding: 8px;
       }
 
       .tasmi-modal-dialog {
-        max-height: 92vh;
+        max-height: 94vh;
         border-radius: 13px;
       }
 
       .tasmi-modal-header {
-        padding: 12px 14px;
+        padding: 11px 13px;
       }
 
       .tasmi-modal-title h3 {
-        font-size: 0.95rem;
+        font-size: 0.94rem;
+      }
+
+      .btn-tasmi-close {
+        padding: 6px 11px;
+        font-size: 0.76rem;
       }
 
       .tasmi-modal-body {
-        padding: 12px;
+        padding: 11px;
         gap: 12px;
       }
 
@@ -1640,13 +1694,18 @@
         flex: 1 1 auto;
       }
 
+      .tasmi-summary-pills {
+        gap: 6px;
+        font-size: 0.74rem;
+      }
+
       .tasmi-subcard {
         padding: 11px;
       }
 
       table.tasmi-table {
-        min-width: 520px;
-        font-size: 0.81rem;
+        min-width: 580px;
+        font-size: 0.8rem;
       }
 
       table.tasmi-table th,
@@ -1725,6 +1784,7 @@
       }
 
       body {
+        position: static !important;
         background: #ffffff !important;
         color: #111827 !important;
         padding-bottom: 0 !important;
@@ -1791,8 +1851,9 @@
           <img
             src="lOGO rtcq (2).png"
             alt="Logo Rumah Tahfizh Cahaya Quran"
-            class="brand-logo"
+            class="brand-logo aset-logo"
           />
+          <span class="brand-logo-fallback aset-logo-fallback" hidden>RTCQ</span>
         </span>
         <span class="brand-name">Rumah Tahfizh Cahaya Quran</span>
       </a>
@@ -1980,7 +2041,7 @@
           class="flyer-img"
         />
         <p id="infoFlyer" class="flyer-info">
-          Pastikan file <strong>flayer.rtcq</strong> (atau <strong>flayer.rtcq.jpg</strong> / <strong>flayer.rtcq.png</strong>) sudah diunggah ke repository GitHub yang sama dengan <code>index.html</code>.
+          File flyer belum ditemukan di folder yang sama dengan <code>index.html</code>. Pastikan nama file sesuai (mis. <code>flayer.rtcq</code>, <code>flayer.rtcq.jpg</code>, atau <code>flayer.rtcq.png</code>).
         </p>
       </div>
 
@@ -2128,7 +2189,8 @@
         <div>
           <div class="brand-link">
             <span class="brand-logo-box">
-              <img src="lOGO rtcq (2).png" alt="Logo RTCQ" class="brand-logo" />
+              <img src="lOGO rtcq (2).png" alt="Logo RTCQ" class="brand-logo aset-logo" />
+              <span class="brand-logo-fallback aset-logo-fallback" hidden>RTCQ</span>
             </span>
             <span class="brand-name">Rumah Tahfizh Cahaya Quran</span>
           </div>
@@ -2198,13 +2260,18 @@
         </button>
       </div>
 
-      <div class="tasmi-modal-body">
+      <div class="tasmi-modal-body" id="isiModalTasmi">
         <div class="tasmi-toolbar">
           <div class="tasmi-filter-wrap">
             <label for="filterSantriwati">Pilih Santriwati:</label>
             <select id="filterSantriwati" class="tasmi-select">
               <option value="semua">Semua Santriwati (21 Sesi)</option>
             </select>
+          </div>
+
+          <div class="tasmi-summary-pills" id="ringkasanPillTasmi">
+            <span class="tasmi-pill">21 Sesi</span>
+            <span class="tasmi-pill hijau">Total 230 Juz</span>
           </div>
         </div>
 
@@ -2295,15 +2362,71 @@
       kartuAnimasi.forEach((kartu) => observerKartu.observe(kartu));
     }
 
-    // Dukungan gambar flyer flayer.rtcq (termasuk jika berakhiran .jpg / .png / .webp)
+    // Ketahanan nama file Logo & Background (case-sensitive safe)
+    const elemenLogo = document.querySelectorAll('.aset-logo');
+    const elemenLogoFallback = document.querySelectorAll('.aset-logo-fallback');
+    const kandidatLogo = [
+      'lOGO rtcq (2).png',
+      'logo rtcq (2).png',
+      'LOGO RTCQ (2).png',
+      'logo-rtcq.png',
+      'logo.png'
+    ];
+    let indeksLogo = 0;
+
+    function terapkanLogoBerhasil(urlAktif) {
+      document.documentElement.style.setProperty('--bg-logo-url', 'url("' + urlAktif + '")');
+      elemenLogo.forEach((img) => {
+        img.hidden = false;
+        if (img.getAttribute('src') !== urlAktif) {
+          img.src = urlAktif;
+        }
+      });
+      elemenLogoFallback.forEach((fb) => {
+        fb.hidden = true;
+      });
+    }
+
+    function tanganiGagalLogo() {
+      indeksLogo += 1;
+      if (indeksLogo < kandidatLogo.length) {
+        const berikut = kandidatLogo[indeksLogo];
+        elemenLogo.forEach((img) => {
+          img.src = berikut;
+        });
+      } else {
+        elemenLogo.forEach((img) => {
+          img.hidden = true;
+        });
+        elemenLogoFallback.forEach((fb) => {
+          fb.hidden = false;
+        });
+      }
+    }
+
+    elemenLogo.forEach((img) => {
+      img.addEventListener('load', () => terapkanLogoBerhasil(img.getAttribute('src')));
+      img.addEventListener('error', tanganiGagalLogo);
+    });
+
+    // Dukungan gambar flyer flayer.rtcq (termasuk berbagai ekstensi & nama alternatif)
     const gambarFlyer = document.getElementById('gambarFlyer');
     const infoFlyer = document.getElementById('infoFlyer');
     const areaFlyer = document.getElementById('areaFlyer');
-    const kandidatFlyer = ['flayer.rtcq', 'flayer.rtcq.jpg', 'flayer.rtcq.jpeg', 'flayer.rtcq.png', 'flayer.rtcq.webp'];
+    const kandidatFlyer = [
+      'flayer.rtcq',
+      'flayer.rtcq.jpg',
+      'flayer.rtcq.jpeg',
+      'flayer.rtcq.png',
+      'flayer.rtcq.webp',
+      'flyer-psb.jpg',
+      'flyer-psb.png'
+    ];
     let indeksFlyer = 0;
 
     gambarFlyer.addEventListener('load', () => {
       infoFlyer.style.display = 'none';
+      areaFlyer.classList.remove('no-print');
     });
 
     gambarFlyer.addEventListener('error', () => {
@@ -2376,9 +2499,12 @@
     const btnBukaTasmi = document.getElementById('btnBukaTasmi');
     const btnTutupTasmi = document.getElementById('btnTutupTasmi');
     const modalTasmi = document.getElementById('modalTasmi');
+    const isiModalTasmi = document.getElementById('isiModalTasmi');
     const selectSantriwati = document.getElementById('filterSantriwati');
+    const ringkasanPillTasmi = document.getElementById('ringkasanPillTasmi');
     const tbodyTasmi = document.getElementById('tbodyTasmi');
     const grafikTasmiSvg = document.getElementById('grafikTasmiSvg');
+    let posisiScrollHalaman = 0;
 
     const daftarNamaUnik = [...new Set(dataTasmi.map((item) => item.nama))];
     daftarNamaUnik.forEach((nama) => {
@@ -2400,6 +2526,27 @@
       return '#78716c';
     }
 
+    function perbaruiRingkasanPill(items) {
+      const totalSesi = items.length;
+      const totalJuz = items.reduce((acc, row) => acc + Number(row.jumlah || 0), 0);
+      const bobotPredikat = { Mumtaz: 3, 'Jayyid Jiddan': 2, Jayyid: 1 };
+      let terbaik = '-';
+      let skorTerbaik = 0;
+
+      items.forEach((row) => {
+        const skor = bobotPredikat[row.predikat] || 0;
+        if (skor > skorTerbaik) {
+          skorTerbaik = skor;
+          terbaik = row.predikat;
+        }
+      });
+
+      ringkasanPillTasmi.innerHTML =
+        '<span class="tasmi-pill">' + totalSesi + ' Sesi</span>' +
+        '<span class="tasmi-pill hijau">Total ' + totalJuz + ' Juz</span>' +
+        '<span class="tasmi-pill">Predikat: ' + terbaik + '</span>';
+    }
+
     function buatElemenSvg(tag, attrs) {
       const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
       Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
@@ -2411,12 +2558,12 @@
       items.forEach((row, index) => {
         const tr = document.createElement('tr');
         tr.innerHTML =
-          '<td>' + (index + 1) + '</td>' +
-          '<td>' + row.tanggal + '</td>' +
-          '<td><strong>' + row.nama + '</strong></td>' +
-          '<td>' + row.cakupan + '</td>' +
-          '<td><strong>' + row.jumlah + ' Juz</strong></td>' +
-          '<td><span class="predikat-pill ' + getKelasPredikat(row.predikat) + '">' + row.predikat + '</span></td>';
+          '<td class="nowrap-col">' + (index + 1) + '</td>' +
+          '<td class="nowrap-col">' + row.tanggal + '</td>' +
+          '<td class="nama-col"><strong>' + row.nama + '</strong></td>' +
+          '<td class="nowrap-col">' + row.cakupan + '</td>' +
+          '<td class="nowrap-col"><strong>' + row.jumlah + ' Juz</strong></td>' +
+          '<td class="nowrap-col"><span class="predikat-pill ' + getKelasPredikat(row.predikat) + '">' + row.predikat + '</span></td>';
         tbodyTasmi.appendChild(tr);
       });
     }
@@ -2529,12 +2676,16 @@
       const tersaring = pilihan === 'semua'
         ? dataTasmi
         : dataTasmi.filter((item) => item.nama === pilihan);
+      perbaruiRingkasanPill(tersaring);
       renderTabelTasmi(tersaring);
       renderGrafikTasmi(tersaring);
     }
 
     function bukaModalTasmi() {
+      posisiScrollHalaman = window.scrollY || window.pageYOffset || 0;
       modalTasmi.hidden = false;
+      isiModalTasmi.scrollTop = 0;
+      document.body.style.top = '-' + posisiScrollHalaman + 'px';
       document.body.classList.add('modal-terbuka');
       perbaruiTasmi();
       btnTutupTasmi.focus();
@@ -2543,6 +2694,8 @@
     function tutupModalTasmi() {
       modalTasmi.hidden = true;
       document.body.classList.remove('modal-terbuka');
+      document.body.style.top = '';
+      window.scrollTo({ top: posisiScrollHalaman, behavior: 'instant' });
       btnBukaTasmi.focus();
     }
 
