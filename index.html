@@ -244,7 +244,7 @@
       z-index: 100;
       background-color: rgba(255, 253, 245, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--garis);
+      border-bottom: 1px solid var(--garis-kuat);
       box-shadow: 0 4px 18px rgba(202, 138, 4, 0.08);
     }
 
@@ -258,20 +258,21 @@
       gap: 14px;
     }
 
-    /* Pita Bendera Segitiga (Bunting) di Bawah Header */
+    /* Pita Bendera Segitiga (Bunting) dengan Batas Tegas */
     .bunting-strip {
       width: 100%;
-      height: 22px;
+      height: 24px;
       line-height: 0;
       overflow: hidden;
-      background-color: #fffdf5;
-      border-bottom: 1px solid var(--garis);
-      box-shadow: 0 3px 8px rgba(161, 98, 7, 0.06);
+      background-color: #fef3c7;
+      border-top: 1px solid var(--garis-kuat);
+      border-bottom: 2px solid var(--emas-utama);
+      box-shadow: 0 3px 10px rgba(161, 98, 7, 0.12);
     }
 
     .bunting-strip svg {
       width: 100%;
-      height: 22px;
+      height: 24px;
       display: block;
     }
 
@@ -1547,11 +1548,11 @@
       }
 
       .bunting-strip {
-        height: 16px;
+        height: 18px;
       }
 
       .bunting-strip svg {
-        height: 16px;
+        height: 18px;
       }
 
       .hero {
@@ -1874,15 +1875,15 @@
 
   <!-- Pita Bendera Segitiga Berulang di Bawah Header -->
   <div class="bunting-strip" aria-hidden="true">
-    <svg viewBox="0 0 120 22" preserveAspectRatio="none">
+    <svg viewBox="0 0 120 24" preserveAspectRatio="none">
       <defs>
-        <pattern id="buntingPattern" width="24" height="22" patternUnits="userSpaceOnUse">
-          <polygon points="0,0 12,0 6,22" fill="#eab308" />
-          <polygon points="12,0 24,0 18,22" fill="#15803d" />
-          <polygon points="6,0 18,0 12,14" fill="#ffffff" />
+        <pattern id="buntingPattern" width="24" height="24" patternUnits="userSpaceOnUse">
+          <polygon points="0,0 12,0 6,24" fill="#eab308" stroke="#a16207" stroke-width="0.6" />
+          <polygon points="12,0 24,0 18,24" fill="#15803d" stroke="#14532d" stroke-width="0.6" />
+          <polygon points="6,0 18,0 12,15" fill="#fef9c3" stroke="#ca8a04" stroke-width="0.6" />
         </pattern>
       </defs>
-      <rect x="0" y="0" width="120" height="22" fill="url(#buntingPattern)" />
+      <rect x="0" y="0" width="120" height="24" fill="url(#buntingPattern)" />
     </svg>
   </div>
 
