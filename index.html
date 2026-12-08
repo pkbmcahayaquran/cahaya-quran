@@ -905,7 +905,7 @@
       border: 1px solid var(--garis-kuat);
       background-color: #ffffff;
       color: var(--teks-utama);
-      font-size: 0.86rem;
+      font-size: 1rem;
       font-weight: 600;
       max-width: 100%;
       cursor: pointer;
@@ -1110,7 +1110,7 @@
 
     .form-group label {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       margin-bottom: 5px;
       color: var(--teks-utama);
@@ -1122,7 +1122,7 @@
       padding: 9px 12px;
       border: 1px solid var(--garis-kuat);
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 1rem;
       color: var(--teks-utama);
       background-color: rgba(255, 255, 255, 0.96);
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -2248,7 +2248,7 @@
     aria-labelledby="judulModalTasmi"
     hidden
   >
-    <div class="tasmi-modal-dialog">
+    <div id="dialogTasmi" class="tasmi-modal-dialog">
       <div class="tasmi-modal-header">
         <div class="tasmi-modal-title">
           <h3 id="judulModalTasmi">Capaian Tasmi' Santriwati</h3>
@@ -2499,12 +2499,20 @@
     const btnBukaTasmi = document.getElementById('btnBukaTasmi');
     const btnTutupTasmi = document.getElementById('btnTutupTasmi');
     const modalTasmi = document.getElementById('modalTasmi');
+    const dialogTasmi = document.getElementById('dialogTasmi');
     const isiModalTasmi = document.getElementById('isiModalTasmi');
     const selectSantriwati = document.getElementById('filterSantriwati');
     const ringkasanPillTasmi = document.getElementById('ringkasanPillTasmi');
     const tbodyTasmi = document.getElementById('tbodyTasmi');
     const grafikTasmiSvg = document.getElementById('grafikTasmiSvg');
     let posisiScrollHalaman = 0;
+
+    function getElemenFokusModal() {
+      const selector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      return [...dialogTasmi.querySelectorAll(selector)].filter(
+        (el) => el.offsetParent !== null || el === document.activeElement
+      );
+    }
 
     const daftarNamaUnik = [...new Set(dataTasmi.map((item) => item.nama))];
     daftarNamaUnik.forEach((nama) => {
@@ -2709,8 +2717,33 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modalTasmi.hidden) {
+      if (modalTasmi.hidden) return;
+
+      if (e.key === 'Escape') {
         tutupModalTasmi();
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        const fokusables = getElemenFokusModal();
+        if (!fokusables.length) return;
+
+        const pertama = fokusables[0];
+        const terakhir = fokusables[fokusables.length - 1];
+
+        if (!dialogTasmi.contains(document.activeElement)) {
+          e.preventDefault();
+          (e.shiftKey ? terakhir : pertama).focus();
+          return;
+        }
+
+        if (e.shiftKey && document.activeElement === pertama) {
+          e.preventDefault();
+          terakhir.focus();
+        } else if (!e.shiftKey && document.activeElement === terakhir) {
+          e.preventDefault();
+          pertama.focus();
+        }
       }
     });
 
