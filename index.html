@@ -923,29 +923,6 @@
       box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
     }
 
-    .tasmi-summary-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .tasmi-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background-color: #ffffff;
-      color: var(--emas-pekat);
-      border: 1px solid var(--garis-kuat);
-      white-space: nowrap;
-    }
-
-    .tasmi-pill.hijau {
-      background-color: #dcfce7;
-      color: var(--aksen-hijau);
-      border-color: rgba(22, 163, 74, 0.35);
-    }
-
     .tasmi-subcard {
       background-color: #ffffff;
       border: 1px solid var(--garis-kuat);
@@ -1354,7 +1331,7 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: minmax(240px, 1.4fr) repeat(3, minmax(140px, 1fr));
+      grid-template-columns: minmax(240px, 1.5fr) minmax(180px, 1fr);
       gap: 24px;
       padding-bottom: 26px;
       border-bottom: 1px solid rgba(250, 204, 21, 0.24);
@@ -1478,10 +1455,6 @@
     @media (max-width: 900px) {
       .hero-stats {
         grid-template-columns: 1fr;
-      }
-
-      .footer-grid {
-        grid-template-columns: repeat(2, minmax(170px, 1fr));
       }
     }
 
@@ -1698,11 +1671,6 @@
 
       .tasmi-select {
         flex: 1 1 auto;
-      }
-
-      .tasmi-summary-pills {
-        gap: 6px;
-        font-size: 0.74rem;
       }
 
       .tasmi-subcard {
@@ -2215,26 +2183,8 @@
             <li><a href="#beranda">Beranda</a></li>
             <li><a href="#profil">Profil RTCQ</a></li>
             <li><a href="#kegiatan">Kegiatan Rutin</a></li>
+            <li><a href="#kontak">Kontak &amp; Donasi</a></li>
             <li><a href="#ppdb">Penerimaan Santri Baru (PSB)</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Program</h4>
-          <ul>
-            <li><a href="#profil">Tahfizh 30 Juz Mutqin</a></li>
-            <li><a href="#profil">Boarding &amp; Fullday School</a></li>
-            <li><a href="#profil">Tahfizhul Quran, Tauhid &amp; Adab</a></li>
-            <li><a href="#profil">Bimbingan Psikolog Remaja</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Informasi</h4>
-          <ul>
-            <li><a href="#kontak">Alamat &amp; Kontak</a></li>
-            <li><a href="#kontak">Donasi Dakwah (BSI)</a></li>
-            <li><a href="https://wa.me/6285195904158" target="_blank" rel="noopener noreferrer">WhatsApp Admin</a></li>
           </ul>
         </div>
       </div>
@@ -2273,11 +2223,6 @@
             <select id="filterSantriwati" class="tasmi-select">
               <option value="semua">Semua Santriwati (21 Sesi)</option>
             </select>
-          </div>
-
-          <div class="tasmi-summary-pills" id="ringkasanPillTasmi">
-            <span class="tasmi-pill">21 Sesi</span>
-            <span class="tasmi-pill hijau">Total 230 Juz</span>
           </div>
         </div>
 
@@ -2508,7 +2453,6 @@
     const dialogTasmi = document.getElementById('dialogTasmi');
     const isiModalTasmi = document.getElementById('isiModalTasmi');
     const selectSantriwati = document.getElementById('filterSantriwati');
-    const ringkasanPillTasmi = document.getElementById('ringkasanPillTasmi');
     const tbodyTasmi = document.getElementById('tbodyTasmi');
     const grafikTasmiSvg = document.getElementById('grafikTasmiSvg');
     let posisiScrollHalaman = 0;
@@ -2538,27 +2482,6 @@
       if (predikat === 'Mumtaz') return '#15803d';
       if (predikat === 'Jayyid Jiddan') return '#d97706';
       return '#475569';
-    }
-
-    function perbaruiRingkasanPill(items) {
-      const totalSesi = items.length;
-      const totalJuz = items.reduce((acc, row) => acc + Number(row.jumlah || 0), 0);
-      const bobotPredikat = { Mumtaz: 3, 'Jayyid Jiddan': 2, Jayyid: 1 };
-      let terbaik = '-';
-      let skorTerbaik = 0;
-
-      items.forEach((row) => {
-        const skor = bobotPredikat[row.predikat] || 0;
-        if (skor > skorTerbaik) {
-          skorTerbaik = skor;
-          terbaik = row.predikat;
-        }
-      });
-
-      ringkasanPillTasmi.innerHTML =
-        '<span class="tasmi-pill">' + totalSesi + ' Sesi</span>' +
-        '<span class="tasmi-pill hijau">Total ' + totalJuz + ' Juz</span>' +
-        '<span class="tasmi-pill">Predikat: ' + terbaik + '</span>';
     }
 
     function buatElemenSvg(tag, attrs) {
@@ -2690,7 +2613,6 @@
       const tersaring = pilihan === 'semua'
         ? dataTasmi
         : dataTasmi.filter((item) => item.nama === pilihan);
-      perbaruiRingkasanPill(tersaring);
       renderTabelTasmi(tersaring);
       renderGrafikTasmi(tersaring);
     }
