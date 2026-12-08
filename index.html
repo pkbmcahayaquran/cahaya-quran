@@ -104,6 +104,17 @@
       }
     }
 
+    @keyframes munculPanelTasmi {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .anim-kartu {
       opacity: 0;
       transform: translateY(18px) scale(0.985);
@@ -711,11 +722,63 @@
       font-weight: 700;
     }
 
-    /* Tasmi' Santriwati: Tabel & Grafik Capaian */
+    /* Pemicu Terpisah Tasmi' Santriwati */
+    .tasmi-trigger-bar {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(254, 249, 195, 0.92) 100%);
+      border: 1px solid var(--garis-kuat);
+      box-shadow: var(--bayangan);
+    }
+
+    .tasmi-trigger-info strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--emas-pekat);
+    }
+
+    .tasmi-trigger-info span {
+      font-size: 0.84rem;
+      color: var(--teks-redup);
+    }
+
+    .btn-tasmi-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--emas-gelap);
+      background: linear-gradient(135deg, var(--emas-terang), var(--emas-utama));
+      color: var(--emas-pekat);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(234, 179, 8, 0.26);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-tasmi-toggle:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 20px rgba(234, 179, 8, 0.34);
+    }
+
+    /* Panel Terpisah Tasmi' Santriwati: Tabel & Grafik Capaian */
+    .tasmi-wrapper[hidden] {
+      display: none;
+    }
+
     .tasmi-wrapper {
-      margin-top: 26px;
+      margin-top: 18px;
       display: grid;
       gap: 18px;
+      animation: munculPanelTasmi 0.35s ease both;
     }
 
     .tasmi-header-row {
@@ -1248,7 +1311,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .stat-card,
-      .item-kegiatan.slide-aktif {
+      .item-kegiatan.slide-aktif,
+      .tasmi-wrapper {
         animation: none;
       }
 
@@ -1256,6 +1320,7 @@
       .kartu,
       .stat-card,
       .btn,
+      .btn-tasmi-toggle,
       .wa-float {
         transition: none !important;
         opacity: 1 !important;
@@ -1443,8 +1508,18 @@
         gap: 12px;
       }
 
+      .tasmi-trigger-bar {
+        margin-top: 16px;
+        padding: 13px 14px;
+      }
+
+      .btn-tasmi-toggle {
+        width: 100%;
+        justify-content: center;
+      }
+
       .tasmi-wrapper {
-        margin-top: 18px;
+        margin-top: 14px;
         gap: 14px;
       }
 
@@ -1747,9 +1822,27 @@
         </article>
       </div>
 
-      <!-- SUB-BAGIAN TASMI' SANTRIWATI: TABEL & GRAFIK CAPAIAN -->
-      <div class="tasmi-wrapper" id="tasmiSantriwati">
-        <div class="kartu kartu-aksen-hijau anim-kartu">
+      <!-- BAR PEMICU TERPISAH UNTUK MEMBUKA TABEL & GRAFIK TASMI' SANTRIWATI -->
+      <div class="tasmi-trigger-bar anim-kartu">
+        <div class="tasmi-trigger-info">
+          <strong>Tasmi' Santriwati (21 Sesi)</strong>
+          <span>Klik tombol di samping untuk membuka tabel rekap dan grafik capaian juz.</span>
+        </div>
+        <button
+          type="button"
+          id="btnToggleTasmi"
+          class="btn-tasmi-toggle"
+          aria-expanded="false"
+          aria-controls="tasmiSantriwati"
+        >
+          <span>Lihat Tabel &amp; Grafik Tasmi'</span>
+          <span id="ikonToggleTasmi" aria-hidden="true">↓</span>
+        </button>
+      </div>
+
+      <!-- PANEL TERPISAH TASMI' SANTRIWATI: TABEL & GRAFIK CAPAIAN -->
+      <div class="tasmi-wrapper" id="tasmiSantriwati" hidden>
+        <div class="kartu kartu-aksen-hijau terlihat">
           <div class="tasmi-header-row">
             <h3>Rekap Tasmi' Santriwati</h3>
             <div class="tasmi-filter-wrap">
@@ -1780,7 +1873,7 @@
           </div>
         </div>
 
-        <div class="kartu anim-kartu">
+        <div class="kartu terlihat">
           <div class="tasmi-header-row">
             <h3>Grafik Capaian Tasmi' (Jumlah Juz per Sesi)</h3>
           </div>
@@ -2130,7 +2223,7 @@
       });
     });
 
-    // Data Tasmi' Santriwati, Tabel & Grafik SVG
+    // Data Tasmi' Santriwati, Toggle Panel Terpisah, Tabel & Grafik SVG
     const dataTasmi = [
       { no: 1, tanggal: '11 Mei 2026', nama: 'Shofiya Qistina Fathma', cakupan: 'Juz 01-05', jumlah: 5, predikat: 'Jayyid' },
       { no: 2, tanggal: '11 Mei 2026', nama: 'Mufidatul Maulida', cakupan: 'Juz 11-15', jumlah: 5, predikat: 'Jayyid Jiddan' },
@@ -2155,6 +2248,9 @@
       { no: 21, tanggal: '3 November 2026', nama: 'Fajrin Nuri Azkiya', cakupan: 'Juz 26-30, 01-05', jumlah: 10, predikat: 'Jayyid' }
     ];
 
+    const btnToggleTasmi = document.getElementById('btnToggleTasmi');
+    const ikonToggleTasmi = document.getElementById('ikonToggleTasmi');
+    const tasmiWrapper = document.getElementById('tasmiSantriwati');
     const selectSantriwati = document.getElementById('filterSantriwati');
     const tbodyTasmi = document.getElementById('tbodyTasmi');
     const grafikTasmiSvg = document.getElementById('grafikTasmiSvg');
@@ -2312,13 +2408,31 @@
       renderGrafikTasmi(tersaring);
     }
 
+    btnToggleTasmi.addEventListener('click', () => {
+      const sedangBuka = !tasmiWrapper.hidden;
+      tasmiWrapper.hidden = sedangBuka;
+      btnToggleTasmi.setAttribute('aria-expanded', String(!sedangBuka));
+
+      if (!sedangBuka) {
+        btnToggleTasmi.firstElementChild.textContent = "Sembunyikan Tabel & Grafik Tasmi'";
+        ikonToggleTasmi.textContent = '↑';
+        perbaruiTasmi();
+        tasmiWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        btnToggleTasmi.firstElementChild.textContent = "Lihat Tabel & Grafik Tasmi'";
+        ikonToggleTasmi.textContent = '↓';
+      }
+    });
+
     selectSantriwati.addEventListener('change', perbaruiTasmi);
     window.addEventListener('resize', () => {
-      const pilihan = selectSantriwati.value;
-      const tersaring = pilihan === 'semua'
-        ? dataTasmi
-        : dataTasmi.filter((item) => item.nama === pilihan);
-      renderGrafikTasmi(tersaring);
+      if (!tasmiWrapper.hidden) {
+        const pilihan = selectSantriwati.value;
+        const tersaring = pilihan === 'semua'
+          ? dataTasmi
+          : dataTasmi.filter((item) => item.nama === pilihan);
+        renderGrafikTasmi(tersaring);
+      }
     });
     perbaruiTasmi();
 
